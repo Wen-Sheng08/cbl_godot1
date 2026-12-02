@@ -1,11 +1,14 @@
 [gd_scene format=3 uid="uid://djoul5hgqnm2u"]
 
-[ext_resource type="Script" uid="uid://b77r18n36f5s1" path="res://game_control.gd" id="1_kdyc3"]
-[ext_resource type="Texture2D" uid="uid://utx2fvcqi5k0" path="res://assets/map_mockup1.png" id="1_whrjg"]
+[ext_resource type="Script" uid="uid://b77r18n36f5s1" path="res://scripts/game_control.gd" id="1_kdyc3"]
 [ext_resource type="PackedScene" uid="uid://2jdnnptbwsxd" path="res://scenes/map_node.tscn" id="2_cyf2o"]
 [ext_resource type="PackedScene" uid="uid://c64wtxrty5ai5" path="res://scenes/player.tscn" id="3_eqscl"]
-[ext_resource type="Script" uid="uid://lujqhjrf7j2u" path="res://player_movement.gd" id="4_4synu"]
+[ext_resource type="Script" uid="uid://lujqhjrf7j2u" path="res://scripts/player_movement.gd" id="4_4synu"]
+[ext_resource type="Script" uid="uid://cepryqignbox" path="res://scripts/house.gd" id="4_64gt2"]
+[ext_resource type="PackedScene" uid="uid://bdqfwrbw5hdka" path="res://scenes/supermarket.tscn" id="5_2xk3c"]
 [ext_resource type="Script" uid="uid://cygb0u7nbmgwc" path="res://scripts/turn_label.gd" id="5_kdyc3"]
+[ext_resource type="Texture2D" uid="uid://cek450oasa6cb" path="res://assets/map_1_staticsV1.png" id="6_4synu"]
+[ext_resource type="PackedScene" uid="uid://0xhl8ojd7e3m" path="res://scenes/house.tscn" id="7_cyf2o"]
 
 [node name="game" type="Node2D" unique_id=340485721]
 script = ExtResource("1_kdyc3")
@@ -15,26 +18,37 @@ script = ExtResource("1_kdyc3")
 [node name="Tiles" type="Node2D" parent="MainMap" unique_id=36369645]
 
 [node name="MapNode2" parent="MainMap/Tiles" unique_id=466828435 instance=ExtResource("2_cyf2o")]
-position = Vector2(557, 420)
-metadata/minigame = "cooking"
+position = Vector2(553, 440)
+metadata/minigame = "supermarket"
 
 [node name="MapNode3" parent="MainMap/Tiles" unique_id=293519538 instance=ExtResource("2_cyf2o")]
-position = Vector2(871, 350)
+position = Vector2(500, 289)
 metadata/minigame = "sport"
 
 [node name="MapNode1" parent="MainMap/Tiles" unique_id=2092582293 instance=ExtResource("2_cyf2o")]
-position = Vector2(354, 515)
+position = Vector2(185, 376)
 metadata/minigame = "transport"
 
 [node name="MapNode" parent="MainMap/Tiles" unique_id=596106236 instance=ExtResource("2_cyf2o")]
-position = Vector2(501, 216)
+position = Vector2(808, 322)
+
+[node name="House" parent="MainMap" unique_id=660079777 instance=ExtResource("7_cyf2o")]
+position = Vector2(487, 232.99998)
+rotation = -0.052359883
+scale = Vector2(0.485, 0.485)
+script = ExtResource("4_64gt2")
+
+[node name="Supermarket" parent="MainMap" unique_id=1893859107 instance=ExtResource("5_2xk3c")]
+position = Vector2(480, 332.00003)
+scale = Vector2(0.635, 0.635)
 
 [node name="Player" parent="MainMap" unique_id=520328259 instance=ExtResource("3_eqscl")]
 z_index = 2
-position = Vector2(358, 467)
+position = Vector2(184, 358)
 script = ExtResource("4_4synu")
 
 [node name="GUI2" type="Control" parent="MainMap" unique_id=1183241345]
+visible = false
 layout_mode = 3
 anchors_preset = 0
 offset_left = 113.0
@@ -55,8 +69,8 @@ script = ExtResource("5_kdyc3")
 
 [node name="bg" type="TextureRect" parent="MainMap" unique_id=120401518]
 z_index = -2
-offset_left = -397.0
-offset_top = -209.0
-offset_right = 1523.0
-offset_bottom = 871.0
-texture = ExtResource("1_whrjg")
+offset_right = 1920.0
+offset_bottom = 1080.0
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("6_4synu")
+metadata/_edit_lock_ = true

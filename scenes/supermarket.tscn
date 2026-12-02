@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://bdqfwrbw5hdka"]
+
+[ext_resource type="Texture2D" uid="uid://cyhq0cv0yrnwd" path="res://assets/supur1.png" id="1_vi15o"]
+
+[node name="Supermarket" type="Node2D" unique_id=1893859107]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1633974683]
+position = Vector2(152, -36)
+texture = ExtResource("1_vi15o")

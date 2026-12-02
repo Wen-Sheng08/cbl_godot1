@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://cnk5h5l8av5ld"]
+
+[ext_resource type="Script" uid="uid://dkef4l3qhx6oe" path="res://button_back_to_map.gd" id="1_ih0bm"]
+
+[node name="BackToMain" type="Node2D" unique_id=1553545262]
+
+[node name="Button" type="Button" parent="." unique_id=1405952252]
+offset_right = 259.0
+offset_bottom = 82.0
+text = "[DEBUG] Go back to main screen"
+script = ExtResource("1_ih0bm")
+
+[connection signal="pressed" from="Button" to="Button" method="_on_pressed"]
