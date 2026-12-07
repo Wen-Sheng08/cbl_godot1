@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://djoul5hgqnm2u"]
 
 [ext_resource type="Script" uid="uid://b77r18n36f5s1" path="res://scripts/game_control.gd" id="1_kdyc3"]
+[ext_resource type="Texture2D" uid="uid://df850semc03tm" path="res://assets/vecteezy_square-brown-cardboard-paper-piece-isolated-on-transparent_49174767.png" id="2_6adrn"]
 [ext_resource type="PackedScene" uid="uid://2jdnnptbwsxd" path="res://scenes/map_node.tscn" id="2_cyf2o"]
 [ext_resource type="PackedScene" uid="uid://c64wtxrty5ai5" path="res://scenes/player.tscn" id="3_eqscl"]
 [ext_resource type="Script" uid="uid://lujqhjrf7j2u" path="res://scripts/player_movement.gd" id="4_4synu"]
@@ -8,12 +9,34 @@
 [ext_resource type="PackedScene" uid="uid://bdqfwrbw5hdka" path="res://scenes/supermarket.tscn" id="5_2xk3c"]
 [ext_resource type="Script" uid="uid://cygb0u7nbmgwc" path="res://scripts/turn_label.gd" id="5_kdyc3"]
 [ext_resource type="Texture2D" uid="uid://cek450oasa6cb" path="res://assets/map_1_staticsV1.png" id="6_4synu"]
+[ext_resource type="Script" uid="uid://sbf1a6yg8vp1" path="res://scripts/suuper.gd" id="6_ulx81"]
 [ext_resource type="PackedScene" uid="uid://0xhl8ojd7e3m" path="res://scenes/house.tscn" id="7_cyf2o"]
 
 [node name="game" type="Node2D" unique_id=340485721]
 script = ExtResource("1_kdyc3")
 
 [node name="MainMap" type="Node2D" parent="." unique_id=1299177637]
+
+[node name="Control" type="Control" parent="MainMap" unique_id=558366860]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 196.33337
+offset_top = 564.12494
+offset_right = 236.33337
+offset_bottom = 604.12494
+
+[node name="Bar" type="Sprite2D" parent="MainMap/Control" unique_id=891066474]
+scale = Vector2(0.058555543, 0.042740736)
+texture = ExtResource("2_6adrn")
+
+[node name="Label" type="Label" parent="MainMap/Control" unique_id=872098646]
+layout_mode = 0
+offset_left = -112.333374
+offset_top = -28.124939
+offset_right = 181.66663
+offset_bottom = 43.87506
+theme_override_font_sizes/font_size = 38
+text = "LIVESTOWN"
 
 [node name="Tiles" type="Node2D" parent="MainMap" unique_id=36369645]
 
@@ -28,6 +51,8 @@ metadata/minigame = "sport"
 [node name="MapNode1" parent="MainMap/Tiles" unique_id=2092582293 instance=ExtResource("2_cyf2o")]
 position = Vector2(185, 376)
 metadata/minigame = "transport"
+metadata/Choice1 = "MapNode2"
+metadata/Choice2 = "MapNode3"
 
 [node name="MapNode" parent="MainMap/Tiles" unique_id=596106236 instance=ExtResource("2_cyf2o")]
 position = Vector2(808, 322)
@@ -39,8 +64,9 @@ scale = Vector2(0.485, 0.485)
 script = ExtResource("4_64gt2")
 
 [node name="Supermarket" parent="MainMap" unique_id=1893859107 instance=ExtResource("5_2xk3c")]
-position = Vector2(480, 332.00003)
+position = Vector2(549, 382)
 scale = Vector2(0.635, 0.635)
+script = ExtResource("6_ulx81")
 
 [node name="Player" parent="MainMap" unique_id=520328259 instance=ExtResource("3_eqscl")]
 z_index = 2

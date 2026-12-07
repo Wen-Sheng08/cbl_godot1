@@ -5,5 +5,5 @@
 [node name="Supermarket" type="Node2D" unique_id=1893859107]
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1633974683]
-position = Vector2(152, -36)
+position = Vector2(41, -110)
 texture = ExtResource("1_vi15o")

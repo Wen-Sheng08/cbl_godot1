@@ -1,9 +1,10 @@
 extends Node2D
 
+var rng = RandomNumberGenerator.new()
 
-@export var angle: float = 10.0       # degrees left/right
+@export var angle: float = rng.randf_range(8,12)     # degrees left/right
 @export var duration: float = 0   # time for each swing
-@export var interval: float = 1    # pause between swings
+@export var interval: float = rng.randf_range(0.8,1.2)   # pause between swings
 
 var _tween: Tween
 

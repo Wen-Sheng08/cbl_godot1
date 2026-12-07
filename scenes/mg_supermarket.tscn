@@ -5,8 +5,6 @@
 [ext_resource type="Texture2D" uid="uid://cuxn03i6jcytg" path="res://assets/blank-yellow-sticky-note-with-red-pushpin-free-png.webp" id="2_bmvfc"]
 [ext_resource type="PackedScene" uid="uid://cnk5h5l8av5ld" path="res://scenes/back_toMain.tscn" id="3_usksf"]
 
-[sub_resource type="CanvasTexture" id="CanvasTexture_4tkoi"]
-
 [node name="MgSupermarket" type="Node2D" unique_id=97162856]
 script = ExtResource("1_ruuoo")
 
@@ -16,49 +14,29 @@ anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="Label" type="Label" parent="Control" unique_id=1605288088]
-layout_mode = 0
-offset_left = 260.0
-offset_top = 183.0
-offset_right = 915.0
-offset_bottom = 216.0
-theme_override_colors/font_color = Color(0.24840015, 0.24840018, 0.24840015, 1)
-text = "Gerald goes to the supermarket. Count how many fruits are put in the shopping cart."
-
 [node name="Label2" type="Label" parent="Control" unique_id=1369144892]
 z_index = 2
 layout_mode = 0
-offset_left = 427.0
-offset_top = 471.0
-offset_right = 1082.0
-offset_bottom = 546.0
+offset_left = 459.0
+offset_top = 224.0
+offset_right = 1114.0
+offset_bottom = 299.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 text = "SUPERMARKET! 
 Count how many fruits 
 are put in the shopping cart."
 
-[node name="TextureRect" type="TextureRect" parent="Control" unique_id=1921854944]
-z_index = -3
-layout_mode = 0
-offset_left = -18.0
-offset_top = -10.0
-offset_right = 1172.0
-offset_bottom = 358.0
-texture = SubResource("CanvasTexture_4tkoi")
-metadata/_edit_lock_ = true
-
 [node name="CardboardWallpaperTemplate" type="Sprite2D" parent="." unique_id=1967434290]
 z_index = -1
-position = Vector2(635.00006, 703)
+position = Vector2(626.00006, 324.00003)
 scale = Vector2(0.38294443, 0.25483334)
 texture = ExtResource("1_xdo3h")
 metadata/_edit_lock_ = true
 
 [node name="BlankYellowStickyNoteWithRedPushpinFreePng" type="Sprite2D" parent="." unique_id=241084657]
-position = Vector2(527, 502)
+position = Vector2(557, 259.99994)
 scale = Vector2(1.0742857, 1.0742857)
 texture = ExtResource("2_bmvfc")
-metadata/_edit_lock_ = true
 
 [node name="BackToMain" parent="." unique_id=1553545262 instance=ExtResource("3_usksf")]
 z_index = 3
