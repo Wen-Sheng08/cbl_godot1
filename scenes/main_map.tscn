@@ -46,7 +46,7 @@ metadata/minigame = "supermarket"
 
 [node name="MapNode3" parent="MainMap/Tiles" unique_id=293519538 instance=ExtResource("2_cyf2o")]
 position = Vector2(500, 289)
-metadata/minigame = "sport"
+metadata/minigame = "cooking"
 
 [node name="MapNode1" parent="MainMap/Tiles" unique_id=2092582293 instance=ExtResource("2_cyf2o")]
 position = Vector2(185, 376)

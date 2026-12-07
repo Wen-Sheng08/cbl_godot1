@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://dw46d37a0k5kn"]
+
+[ext_resource type="PackedScene" uid="uid://dlj4vr83oks7" path="res://scenes/ck_workstation.tscn" id="1_eba8u"]
+[ext_resource type="PackedScene" uid="uid://bp344yy4hrwjd" path="res://scenes/patty.tscn" id="2_cala6"]
+[ext_resource type="Texture2D" uid="uid://blgli8adrgw2r" path="res://assets/kitchen_tiles_mock1.jpg" id="2_hfwlw"]
+
+[node name="MgCook" type="Node2D" unique_id=1619484958]
+
+[node name="MAP" type="Control" parent="." unique_id=2047021611]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="TextureRect" type="TextureRect" parent="MAP" unique_id=935743379]
+z_index = -5
+layout_mode = 0
+offset_right = 1192.0
+offset_bottom = 689.0
+texture = ExtResource("2_hfwlw")
+
+[node name="GridContainer" type="GridContainer" parent="MAP" unique_id=1596387274]
+layout_mode = 0
+offset_left = -10.0
+offset_top = -6.0
+offset_right = 1144.0
+offset_bottom = 642.0
+columns = 2
+
+[node name="Ws_p1" parent="MAP/GridContainer" unique_id=394462624 instance=ExtResource("1_eba8u")]
+position = Vector2(8, 14)
+
+[node name="Patty_p1" parent="MAP/GridContainer" unique_id=1227474943 instance=ExtResource("2_cala6")]
+position = Vector2(463, 580)

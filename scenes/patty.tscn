@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://bp344yy4hrwjd"]
+
+[ext_resource type="PackedScene" uid="uid://dhrljelrby8s0" path="res://scenes/food.tscn" id="1_ue31n"]
+[ext_resource type="Texture2D" uid="uid://buod4mmyd84f0" path="res://assets/patty_mock_1.png" id="2_nuo2h"]
+
+[node name="Patty" unique_id=1227474943 instance=ExtResource("1_ue31n")]
+
+[node name="TextureButton" parent="Control" parent_id_path=PackedInt32Array(44049341) index="0" unique_id=329364025]
+offset_left = -78.0
+offset_top = -41.0
+offset_right = 77.58261
+offset_bottom = 43.0
+scale = Vector2(1, 1)
+texture_normal = ExtResource("2_nuo2h")
+ignore_texture_size = true
+stretch_mode = 5
+player_id = 1

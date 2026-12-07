@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://bfqf654oakkl4"]
+
+[ext_resource type="Script" uid="uid://738m44kugvpw" path="res://scripts/stove.gd" id="1_5o23m"]
+
+[sub_resource type="GDScript" id="GDScript_54o2j"]
+script/source = "extends Node2D
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	add_to_group(\"ck_station\")
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+"
+
+[node name="ck_entity" type="Node2D" unique_id=1326480911]
+script = SubResource("GDScript_54o2j")
+
+[node name="TextureButton" type="TextureButton" parent="." unique_id=811779522]
+offset_left = -399.0
+offset_top = -232.0
+offset_right = 425.88892
+offset_bottom = 232.0
+ignore_texture_size = true
+stretch_mode = 5
+script = ExtResource("1_5o23m")

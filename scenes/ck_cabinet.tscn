@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://cah1a3hn5rydq"]
+
+[ext_resource type="Texture2D" uid="uid://b4mno2p86x3ii" path="res://assets/cabinet_mock1_open.png" id="1_ruu72"]
+
+[node name="Cabinet" type="Node2D" unique_id=402736948]
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1024854687]
+offset_left = -395.0
+offset_top = -223.0
+offset_right = 396.11108
+offset_bottom = 222.0
+texture = ExtResource("1_ruu72")
+expand_mode = 1
+stretch_mode = 5

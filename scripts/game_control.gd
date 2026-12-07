@@ -8,7 +8,7 @@ var l_actions = [
 const minigames = {
 	"supermarket" : preload("res://scenes/mg_supermarket.tscn"),
 	"transport" : preload("res://scenes/mg_transport.tscn"),
-	"sport" : preload("res://scenes/mg_sport.tscn"),
+	"cooking" : preload("res://scenes/mg_cooking.tscn"),
 	}
 
 var turn = 0
