@@ -1,20 +1,13 @@
 [gd_scene format=3 uid="uid://dhrljelrby8s0"]
 
-[ext_resource type="Script" uid="uid://drjatyqe3ps0v" path="res://scripts/food.gd" id="1_xven1"]
+[ext_resource type="Script" uid="uid://w2a4m0628gtl" path="res://scripts/food.gd" id="1_xven1"]
 
 [node name="Food" type="Node2D" unique_id=1227474943]
+script = ExtResource("1_xven1")
 
-[node name="Control" type="Control" parent="." unique_id=44049341]
-layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
-
-[node name="TextureButton" type="TextureButton" parent="Control" unique_id=329364025]
-layout_mode = 0
+[node name="TextureButton" type="TextureButton" parent="." unique_id=329364025]
 offset_left = -2.0
 offset_top = 2.0
 offset_right = 1918.0
 offset_bottom = 1082.0
 scale = Vector2(0.355, 0.355)
-script = ExtResource("1_xven1")

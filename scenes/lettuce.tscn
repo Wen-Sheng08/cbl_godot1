@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://bmgyvgrej8v5g"]
+
+[ext_resource type="PackedScene" uid="uid://dhrljelrby8s0" path="res://scenes/food.tscn" id="1_75hm2"]
+[ext_resource type="Texture2D" uid="uid://bhbeyxws60hoe" path="res://assets/gb_lettuce_mock1.png" id="2_0621r"]
+[ext_resource type="Script" uid="uid://oaxkug47wpkg" path="res://scripts/lettuce.gd" id="3_3w0q0"]
+
+[node name="Lettuce" unique_id=1227474943 instance=ExtResource("1_75hm2")]
+food_type = "lettuce"
+
+[node name="TextureButton" parent="." index="0" unique_id=329364025]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 1920.0
+offset_bottom = 1080.0
+scale = Vector2(0.0349997, 0.0349997)
+texture_normal = ExtResource("2_0621r")
+ignore_texture_size = true
+script = ExtResource("3_3w0q0")

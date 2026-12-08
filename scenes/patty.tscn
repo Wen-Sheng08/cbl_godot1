@@ -2,16 +2,27 @@
 
 [ext_resource type="PackedScene" uid="uid://dhrljelrby8s0" path="res://scenes/food.tscn" id="1_ue31n"]
 [ext_resource type="Texture2D" uid="uid://buod4mmyd84f0" path="res://assets/patty_mock_1.png" id="2_nuo2h"]
+[ext_resource type="Script" uid="uid://drjatyqe3ps0v" path="res://scripts/patty.gd" id="3_hydag"]
+[ext_resource type="Script" uid="uid://cvbiumyvacedd" path="res://scripts/patty_debug.gd" id="4_g3km5"]
 
 [node name="Patty" unique_id=1227474943 instance=ExtResource("1_ue31n")]
+food_type = "patty"
 
-[node name="TextureButton" parent="Control" parent_id_path=PackedInt32Array(44049341) index="0" unique_id=329364025]
-offset_left = -78.0
-offset_top = -41.0
-offset_right = 77.58261
-offset_bottom = 43.0
-scale = Vector2(1, 1)
+[node name="TextureButton" parent="." index="0" unique_id=329364025]
+offset_left = -28.0
+offset_top = -17.0
+offset_right = 23.65541
+offset_bottom = 12.0561695
+scale = Vector2(1.119627, 1.103174)
 texture_normal = ExtResource("2_nuo2h")
 ignore_texture_size = true
-stretch_mode = 5
-player_id = 1
+stretch_mode = 0
+script = ExtResource("3_hydag")
+
+[node name="Label" type="Label" parent="TextureButton" index="0" unique_id=507355664]
+layout_mode = 0
+offset_left = 33.939877
+offset_top = 27.194262
+offset_right = 73.93988
+offset_bottom = 50.19426
+script = ExtResource("4_g3km5")

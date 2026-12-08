@@ -1,5 +1,42 @@
 [gd_scene format=3 uid="uid://dhpqxlktodite"]
 
-[ext_resource type="PackedScene" uid="uid://bfqf654oakkl4" path="res://scenes/ck_entity.tscn" id="1_y2cjr"]
+[ext_resource type="Texture2D" uid="uid://cfrg3skhl0wlx" path="res://assets/colorwheel_triangle.png" id="2_q4xtf"]
+[ext_resource type="Texture2D" uid="uid://og5tk4wexqm4" path="res://assets/colorwheel_rectangle.png" id="3_6pwml"]
+[ext_resource type="Script" uid="uid://bavm17xcucdmj" path="res://scripts/colorwheel.gd" id="3_qyyfk"]
+[ext_resource type="Texture2D" uid="uid://buod4mmyd84f0" path="res://assets/patty_mock_1.png" id="4_6pwml"]
+[ext_resource type="Script" uid="uid://hvkbvqtepmud" path="res://scripts/send_button.gd" id="5_qyyfk"]
 
-[node name="ck_entity" unique_id=1326480911 instance=ExtResource("1_y2cjr")]
+[node name="ck_entity" type="Node2D" unique_id=1326480911]
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=2068625773]
+offset_left = -345.0
+offset_top = -293.0
+offset_right = 467.44446
+offset_bottom = 164.0
+mouse_filter = 2
+texture = ExtResource("3_6pwml")
+expand_mode = 1
+stretch_mode = 5
+metadata/_edit_use_anchors_ = true
+
+[node name="ColorStation_core" type="TextureButton" parent="." unique_id=348024633]
+offset_left = -20.0
+offset_top = -67.0
+offset_right = 67.0
+offset_bottom = 19.0
+texture_normal = ExtResource("2_q4xtf")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("3_qyyfk")
+color_triangle = Color(0.9762024, 0.36889678, 0.58991694, 1)
+
+[node name="B1" type="TextureButton" parent="." unique_id=1180667163 node_paths=PackedStringArray("station")]
+offset_left = -19.0
+offset_top = -12.0
+offset_right = 32.555557
+offset_bottom = 17.0
+texture_normal = ExtResource("4_6pwml")
+ignore_texture_size = true
+stretch_mode = 4
+script = ExtResource("5_qyyfk")
+station = NodePath("../ColorStation_core")

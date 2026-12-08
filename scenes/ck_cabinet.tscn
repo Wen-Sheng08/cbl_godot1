@@ -9,6 +9,7 @@ offset_left = -395.0
 offset_top = -223.0
 offset_right = 396.11108
 offset_bottom = 222.0
+mouse_filter = 2
 texture = ExtResource("1_ruu72")
 expand_mode = 1
 stretch_mode = 5
