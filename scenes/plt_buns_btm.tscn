@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://cxges2yiees1m"]
+
+[ext_resource type="PackedScene" uid="uid://que4h81tf8aq" path="res://scenes/plt_dummy.tscn" id="1_nybvp"]
+[ext_resource type="Texture2D" uid="uid://1cybp3kq3sc0" path="res://assets/bun_bottom_raw.png" id="2_yffqa"]
+
+[node name="plt_buns_btm" unique_id=55825245 instance=ExtResource("1_nybvp")]
+food_type = "buns_btm"
+
+[node name="TextureButton" parent="." index="0" unique_id=1083324311]
+offset_left = -113.0
+offset_top = -66.0
+offset_right = 114.55556
+offset_bottom = 62.0
+texture_normal = ExtResource("2_yffqa")

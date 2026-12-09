@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://cpa3xkp785lx3"]
+
+[ext_resource type="PackedScene" uid="uid://bfqf654oakkl4" path="res://scenes/ck_entity.tscn" id="1_gl2gl"]
+[ext_resource type="Texture2D" uid="uid://iwexugong2wp" path="res://assets/oven_mock1.png" id="2_thbk5"]
+
+[node name="ck_toaster" unique_id=1326480911 instance=ExtResource("1_gl2gl")]
+rotation = -3.1415927
+
+[node name="TextureButton" parent="." index="0" unique_id=811779522]
+offset_left = -120.66667
+offset_top = -16.000015
+offset_right = 130.0
+offset_bottom = 20.999985
+texture_normal = ExtResource("2_thbk5")
+accepts = Array[StringName]([&"buns_top", &"buns_btm"])
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="." index="1" unique_id=35115179]
+modulate = Color(0.99999994, 0.6236981, 0.25989214, 1)
+offset_left = 74.33333
+offset_top = 23.000004
+offset_right = 215.33333
+offset_bottom = 46.000004
+rotation = 3.1415927
+text = "THIS IS AN OVEN"
+metadata/_edit_use_anchors_ = true

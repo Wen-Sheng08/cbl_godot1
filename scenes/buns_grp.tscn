@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://b0njpmkj6qlw4"]
+
+[ext_resource type="PackedScene" uid="uid://dhrljelrby8s0" path="res://scenes/food.tscn" id="1_y3a12"]
+[ext_resource type="Texture2D" uid="uid://4xm34h5v2ris" path="res://assets/buns_grp.png" id="2_vpjh5"]
+[ext_resource type="Script" uid="uid://c834t8b12mtso" path="res://scripts/bun_grp.gd" id="3_1drxd"]
+
+[node name="buns_grp" unique_id=1227474943 instance=ExtResource("1_y3a12")]
+food_type = "bun_grp"
+
+[node name="TextureButton" parent="." index="0" unique_id=329364025]
+offset_left = -27.0
+offset_top = -28.0
+offset_right = 127.92958
+offset_bottom = 126.92958
+texture_normal = ExtResource("2_vpjh5")
+ignore_texture_size = true
+stretch_mode = 5
+script = ExtResource("3_1drxd")
+metadata/_edit_use_anchors_ = true

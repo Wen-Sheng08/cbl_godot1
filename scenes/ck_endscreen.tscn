@@ -1,0 +1,106 @@
+[gd_scene format=3 uid="uid://by4bmdgqeq2hv"]
+
+[ext_resource type="Script" uid="uid://dwbdsjjkvbx83" path="res://scripts/autoload_ck.gd" id="1_i41mp"]
+[ext_resource type="Texture2D" uid="uid://l0la0dtnraav" path="res://assets/cardboard-wallpaper-template.jpg" id="1_uyr6b"]
+[ext_resource type="Texture2D" uid="uid://cuxn03i6jcytg" path="res://assets/blank-yellow-sticky-note-with-red-pushpin-free-png.webp" id="2_s8jl2"]
+[ext_resource type="Script" uid="uid://b74fjsa8d151f" path="res://scripts/ck_enscreen.gd" id="3_s551j"]
+
+[node name="ck_endscreen" type="Node2D" unique_id=95296230]
+script = ExtResource("1_i41mp")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1683621649]
+offset_right = 1167.0
+offset_bottom = 778.0
+texture = ExtResource("1_uyr6b")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Panel" type="Panel" parent="." unique_id=1637675706]
+self_modulate = Color(1, 1, 1, 0)
+offset_right = 1177.0
+offset_bottom = 788.0
+script = ExtResource("3_s551j")
+
+[node name="TextureRect1" type="TextureRect" parent="Panel" unique_id=274241086]
+layout_mode = 0
+offset_left = -135.0
+offset_top = -83.0
+offset_right = 631.0
+offset_bottom = 494.0
+texture = ExtResource("2_s8jl2")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="Panel/TextureRect1" unique_id=361303660]
+custom_minimum_size = Vector2(14.29, 0)
+layout_mode = 0
+offset_left = 202.0
+offset_top = 150.0
+offset_right = 559.04846
+offset_bottom = 473.0
+rotation = -0.023251623
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 37
+text = "A burger was made"
+autowrap_mode = 3
+
+[node name="TextureRect2" type="TextureRect" parent="Panel" unique_id=1582412153]
+layout_mode = 0
+offset_left = 511.0
+offset_top = -53.0
+offset_right = 1277.0
+offset_bottom = 524.0
+texture = ExtResource("2_s8jl2")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="Panel/TextureRect2" unique_id=1683473829]
+custom_minimum_size = Vector2(14.29, 0)
+layout_mode = 0
+offset_left = 202.0
+offset_top = 150.0
+offset_right = 559.04846
+offset_bottom = 473.0
+rotation = -0.022256598
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 37
+text = "It went like:"
+autowrap_mode = 3
+
+[node name="Label2" type="Label" parent="Panel/TextureRect2" unique_id=2066187517]
+custom_minimum_size = Vector2(14.29, 0)
+layout_mode = 0
+offset_left = 220.0
+offset_top = 340.0
+offset_right = 577.04846
+offset_bottom = 663.0
+rotation = -0.07185796
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 37
+text = "Points"
+autowrap_mode = 3
+
+[node name="TextureRect3" type="TextureRect" parent="Panel" unique_id=180388315]
+self_modulate = Color(0.97726005, 0.8653535, 0.69304204, 1)
+layout_mode = 0
+offset_left = 210.0
+offset_top = 238.0
+offset_right = 756.9532
+offset_bottom = 650.0
+rotation = 0.08956863
+texture = ExtResource("2_s8jl2")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="Panel/TextureRect3" unique_id=1344703935]
+custom_minimum_size = Vector2(14.29, 0)
+layout_mode = 0
+offset_left = 146.0
+offset_top = 114.0
+offset_right = 503.04846
+offset_bottom = 437.0
+rotation = -0.022256598
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 31
+text = "The patty was"
+autowrap_mode = 3

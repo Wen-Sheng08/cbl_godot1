@@ -10,9 +10,9 @@ food_type = "patty"
 
 [node name="TextureButton" parent="." index="0" unique_id=329364025]
 offset_left = -28.0
-offset_top = -17.0
+offset_top = -28.0
 offset_right = 23.65541
-offset_bottom = 12.0561695
+offset_bottom = 22.762619
 scale = Vector2(1.119627, 1.103174)
 texture_normal = ExtResource("2_nuo2h")
 ignore_texture_size = true
@@ -20,6 +20,7 @@ stretch_mode = 0
 script = ExtResource("3_hydag")
 
 [node name="Label" type="Label" parent="TextureButton" index="0" unique_id=507355664]
+visible = false
 layout_mode = 0
 offset_left = 33.939877
 offset_top = 27.194262

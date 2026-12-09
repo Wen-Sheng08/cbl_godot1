@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://xw5y6mdss43a"]
+
+[ext_resource type="PackedScene" uid="uid://dhrljelrby8s0" path="res://scenes/food.tscn" id="1_gr2b0"]
+[ext_resource type="Texture2D" uid="uid://db1y2ofkkdhi0" path="res://assets/burger_top_raw.png" id="2_7j30h"]
+[ext_resource type="Script" uid="uid://bg31f2qsg6for" path="res://scripts/bun_top.gd" id="3_1ym8o"]
+
+[node name="buns_top" unique_id=1227474943 instance=ExtResource("1_gr2b0")]
+food_type = "buns_top"
+
+[node name="TextureButton" parent="." index="0" unique_id=329364025]
+offset_left = 1.9073486e-06
+offset_top = 0.0
+offset_right = 159.69395
+offset_bottom = 157.74649
+texture_normal = ExtResource("2_7j30h")
+ignore_texture_size = true
+stretch_mode = 5
+script = ExtResource("3_1ym8o")

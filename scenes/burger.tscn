@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://b4hgw2ht6crw8"]
+
+[ext_resource type="PackedScene" uid="uid://dhrljelrby8s0" path="res://scenes/food.tscn" id="1_mroen"]
+[ext_resource type="Texture2D" uid="uid://drjoyugkacsng" path="res://assets/burger_full.png" id="2_lp3hx"]
+[ext_resource type="Script" uid="uid://dtp1hdndex46n" path="res://scripts/burger.gd" id="3_nam63"]
+
+[node name="burger" unique_id=1227474943 instance=ExtResource("1_mroen")]
+
+[node name="TextureButton" parent="." index="0" unique_id=329364025]
+offset_left = -34.0
+offset_top = -35.0
+offset_right = 157.5493
+offset_bottom = 161.89008
+texture_normal = ExtResource("2_lp3hx")
+ignore_texture_size = true
+stretch_mode = 5
+script = ExtResource("3_nam63")

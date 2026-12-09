@@ -27,4 +27,3 @@ func _on_pressed() -> void:
 		
 	selected_by_player[player_id] = self
 	self_modulate = self_modulate.darkened(0.3) 
-	print(selected_by_player)

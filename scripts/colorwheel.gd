@@ -4,6 +4,7 @@ extends TextureButton
 @export var accepts: Array[StringName] = []   # empty = accepts anything
 @export var cook_rate := 0.0                  # 0 = not a heat source	
 @export var color_triangle: Color
+@export var help_msg: String
 
 var current_food = null
 
@@ -18,13 +19,14 @@ func _ready() -> void:
 	self_modulate = color_triangle
 
 func _on_pressed() -> void:
-	print(global_position)
 	var food = Food.selected_by_player.get(player_id, null)
 	if food == null:
+		print("food is null")
 		return
-	if not accepts.is_empty() and food.id not in accepts:
+	if not accepts.is_empty() and food.food_type not in accepts:
+		print(help_msg)
 		return
-
+		
 	_move_food(food)
 
 	Food.selected_by_player[player_id] = null

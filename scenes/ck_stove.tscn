@@ -1,16 +1,19 @@
 [gd_scene format=3 uid="uid://bprddqb46rdm6"]
 
 [ext_resource type="PackedScene" uid="uid://bfqf654oakkl4" path="res://scenes/ck_entity.tscn" id="1_fp7op"]
-[ext_resource type="Texture2D" uid="uid://bod7ele3ruypo" path="res://assets/stove_mock1.png" id="2_fp7op"]
+[ext_resource type="Texture2D" uid="uid://rs6u8eopxb1a" path="res://assets/cutting_counter_mock1.png" id="2_fp7op"]
 
 [node name="ck_stove" unique_id=1326480911 instance=ExtResource("1_fp7op")]
 
 [node name="TextureButton" parent="." index="0" unique_id=811779522]
-offset_left = -410.0
-offset_top = -228.0
-offset_right = 414.88892
-offset_bottom = 236.0
+offset_left = -1.0
+offset_top = 1.0
+offset_right = 823.8889
+offset_bottom = 465.0
 texture_normal = ExtResource("2_fp7op")
 player_id = 1
 cook_rate = 5.0
 metadata/_edit_use_anchors_ = true
+
+[node name="Marker2D" parent="." index="1" unique_id=572269327]
+position = Vector2(243, 234)

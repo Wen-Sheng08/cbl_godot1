@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://bwkbofhekg7lk"]
+
+[ext_resource type="Script" uid="uid://dodigjjdt057v" path="res://scripts/ck_plate.gd" id="1_1m40n"]
+[ext_resource type="Texture2D" uid="uid://drd1aloycq0ag" path="res://assets/plate_1.png" id="1_rp8bn"]
+
+[node name="ck_plate" type="Node2D" unique_id=374232194]
+script = ExtResource("1_1m40n")
+
+[node name="TextureButton" type="TextureButton" parent="." unique_id=1037064728]
+offset_right = 58.0
+offset_bottom = 58.0
+texture_normal = ExtResource("1_rp8bn")
+ignore_texture_size = true
+stretch_mode = 5
+
+[connection signal="pressed" from="TextureButton" to="." method="_on_texture_button_pressed"]

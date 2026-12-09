@@ -1,13 +1,21 @@
 [gd_scene format=3 uid="uid://dw46d37a0k5kn"]
 
 [ext_resource type="PackedScene" uid="uid://dlj4vr83oks7" path="res://scenes/ck_workstation.tscn" id="1_eba8u"]
+[ext_resource type="PackedScene" uid="uid://b0sjyrhw6gwun" path="res://scenes/ck_counter_raw.tscn" id="1_garfi"]
+[ext_resource type="Script" uid="uid://csoyjtn7c2ie6" path="res://scripts/mg_cooking_game.gd" id="1_hhwmg"]
 [ext_resource type="PackedScene" uid="uid://bp344yy4hrwjd" path="res://scenes/patty.tscn" id="2_cala6"]
 [ext_resource type="Texture2D" uid="uid://blgli8adrgw2r" path="res://assets/kitchen_tiles_mock1.jpg" id="2_hfwlw"]
+[ext_resource type="Texture2D" uid="uid://bod7ele3ruypo" path="res://assets/stove_mock1.png" id="3_xhenc"]
+[ext_resource type="PackedScene" uid="uid://cpa3xkp785lx3" path="res://scenes/ck_toaster.tscn" id="4_dk3ut"]
 [ext_resource type="PackedScene" uid="uid://dhpqxlktodite" path="res://scenes/ck_colorwheel.tscn" id="4_yfnts"]
 [ext_resource type="PackedScene" uid="uid://dcxrthfow7lsp" path="res://scenes/ck_workstation2.tscn" id="5_3oaxn"]
+[ext_resource type="PackedScene" uid="uid://bwkbofhekg7lk" path="res://scenes/ck_plate.tscn" id="5_8eeqd"]
 [ext_resource type="PackedScene" uid="uid://bmgyvgrej8v5g" path="res://scenes/lettuce.tscn" id="5_hbniw"]
+[ext_resource type="PackedScene" uid="uid://b0njpmkj6qlw4" path="res://scenes/buns_grp.tscn" id="7_m61ik"]
+[ext_resource type="PackedScene" uid="uid://dvh1ey8ykgq2f" path="res://scenes/ck_colorout.tscn" id="12_cewws"]
 
 [node name="MgCook" type="Node2D" unique_id=1619484958]
+script = ExtResource("1_hhwmg")
 
 [node name="MAP" type="Control" parent="." unique_id=2047021611]
 layout_mode = 3
@@ -15,9 +23,20 @@ anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="P1_corner" type="Node" parent="MAP" unique_id=1618196150]
+[node name="P1_corner" type="Node2D" parent="MAP" unique_id=1776124742]
+position = Vector2(-2, 1)
 
-[node name="ck_colorwheel_p1" parent="MAP/P1_corner" unique_id=1326480911 instance=ExtResource("4_yfnts")]
+[node name="ck_counter_raw_p1" parent="MAP/P1_corner" unique_id=1326480911 instance=ExtResource("1_garfi")]
+position = Vector2(168, 380)
+
+[node name="TextureButton" parent="MAP/P1_corner/ck_counter_raw_p1" index="0" unique_id=811779522]
+offset_left = -164.0
+offset_top = -44.0
+offset_right = 161.0
+offset_bottom = 47.0
+player_id = 1
+
+[node name="ck_colorwheel_p1" parent="MAP/P1_corner" unique_id=389067180 instance=ExtResource("4_yfnts")]
 position = Vector2(468, 401)
 
 [node name="TextureRect" parent="MAP/P1_corner/ck_colorwheel_p1" index="0" unique_id=2068625773]
@@ -34,39 +53,112 @@ offset_right = 131.0
 offset_bottom = 21.0
 stretch_mode = 4
 player_id = 1
+color_triangle = Color(0.9764706, 0.36862746, 0.5882353, 1)
 
 [node name="B1" parent="MAP/P1_corner/ck_colorwheel_p1" index="2" unique_id=1180667163]
+offset_left = 39.0
+offset_top = -14.0
+offset_right = 90.55556
+offset_bottom = 15.0
 target_player_id = 2
 player_id = 1
-color = Color(0.9307426, 0.5014339, 0, 1)
+color = Color(0, 0.74509805, 0.15686275, 1)
+
+[node name="B2" parent="MAP/P1_corner/ck_colorwheel_p1" index="3" unique_id=2003350973]
+offset_left = -9.0
+offset_top = -34.0
+offset_right = 42.555557
+offset_bottom = -5.0
+target_player_id = 3
+player_id = 1
+color = Color(0.7529412, 0.5921569, 0.19607843, 1)
+
+[node name="B3" parent="MAP/P1_corner/ck_colorwheel_p1" index="4" unique_id=10735722]
+offset_left = 58.0
+offset_top = 39.0
+offset_right = 109.55556
+offset_bottom = 68.0
+target_player_id = 4
+player_id = 1
+color = Color(0.85882354, 0, 0.23921569, 1)
 
 [node name="Ws_p1" parent="MAP/P1_corner" unique_id=394462624 instance=ExtResource("1_eba8u")]
 position = Vector2(-2, 8)
 
-[node name="Cabinet" parent="MAP/P1_corner/Ws_p1" index="0" unique_id=402736948]
-z_index = -4
-
 [node name="TextureButton" parent="MAP/P1_corner/Ws_p1/ck_stove" parent_id_path=PackedInt32Array(394462624, 1326480911) index="0" unique_id=811779522]
 pivot_offset = Vector2(120, 68)
+texture_normal = ExtResource("3_xhenc")
 player_id = 1
 accepts = Array[StringName]([&"patty"])
 station_type = "Stove"
 
-[node name="P2_corner" type="Node" parent="MAP" unique_id=579095557]
+[node name="Marker2D" parent="MAP/P1_corner/Ws_p1/ck_stove" parent_id_path=PackedInt32Array(394462624, 1326480911) index="1" unique_id=572269327]
+position = Vector2(-18, 6)
+
+[node name="TextureButton" parent="MAP/P1_corner/Ws_p1/ck_cab" parent_id_path=PackedInt32Array(394462624, 166160954) index="0" unique_id=811779522]
+offset_left = 3.0
+offset_top = 6.0
+offset_right = 337.22223
+offset_bottom = 194.0
+player_id = 1
+
+[node name="ck_plate" parent="MAP/P1_corner" unique_id=374232194 node_paths=PackedStringArray("counter") instance=ExtResource("5_8eeqd")]
+position = Vector2(228, 355)
+player_id = 1
+counter = NodePath("../ck_counter_raw_p1/TextureButton")
+
+[node name="P2_corner" type="Node2D" parent="MAP" unique_id=1102379002]
+position = Vector2(8, -13)
+
+[node name="ck_colorquarter" parent="MAP/P2_corner" unique_id=2126383743 instance=ExtResource("12_cewws")]
+position = Vector2(1110, 248.00006)
+rotation = 0.80971843
+
+[node name="ColorStation_core" parent="MAP/P2_corner/ck_colorquarter" index="1" unique_id=348024633]
+offset_left = -105.00105
+offset_top = 15.993187
+offset_right = -18.001053
+offset_bottom = 101.99319
+player_id = 2
+color_triangle = Color(0.7529412, 0.4509804, 1, 1)
+
+[node name="B1" parent="MAP/P2_corner/ck_colorquarter" index="2" unique_id=1180667163]
+target_player_id = 3
+player_id = 2
+color = Color(0.89411765, 0, 0.4745098, 1)
+
+[node name="B2" parent="MAP/P2_corner/ck_colorquarter" index="3" unique_id=2003350973]
+target_player_id = 4
+player_id = 2
+
+[node name="B3" parent="MAP/P2_corner/ck_colorquarter" index="4" unique_id=10735722]
+target_player_id = 5
+player_id = 2
+color = Color(0.7529412, 0.4509804, 1, 1)
 
 [node name="Workstation2" parent="MAP/P2_corner" unique_id=34602559 instance=ExtResource("5_3oaxn")]
 position = Vector2(961, 16)
 
-[node name="Cabinet" parent="MAP/P2_corner/Workstation2" index="0" unique_id=402736948]
-z_index = -4
-
 [node name="TextureButton" parent="MAP/P2_corner/Workstation2/ck_cutting" parent_id_path=PackedInt32Array(34602559, 1326480911) index="0" unique_id=811779522]
 player_id = 2
-accepts = Array[StringName]([&"lettuce"])
+accepts = Array[StringName]([&"lettuce", &"bun_grp"])
+
+[node name="ck_cab" parent="MAP/P2_corner/Workstation2" index="1" unique_id=1731098412]
+position = Vector2(13, 74)
+
+[node name="TextureButton" parent="MAP/P2_corner/Workstation2/ck_cab" index="0" unique_id=811779522]
+player_id = 2
+
+[node name="ck_toaster" parent="MAP/P2_corner/Workstation2" unique_id=1138599348 instance=ExtResource("4_dk3ut")]
+position = Vector2(-848, 508)
+
+[node name="TextureButton" parent="MAP/P2_corner/Workstation2/ck_toaster" index="0" unique_id=811779522]
+player_id = 1
+station_type = "oven"
 
 [node name="ck_colorwheel_p2" parent="MAP/P2_corner" unique_id=848592227 instance=ExtResource("4_yfnts")]
 position = Vector2(728, 274)
-rotation = -3.1415927
+rotation = 3.1415925
 
 [node name="TextureRect" parent="MAP/P2_corner/ck_colorwheel_p2" index="0" unique_id=2068625773]
 offset_left = -281.0
@@ -75,6 +167,7 @@ offset_right = 531.44446
 offset_bottom = 166.0
 pivot_offset = Vector2(343.3484, 291.87814)
 stretch_mode = 0
+metadata/_edit_lock_ = true
 
 [node name="ColorStation_core" parent="MAP/P2_corner/ck_colorwheel_p2" index="1" unique_id=348024633]
 offset_left = 44.0
@@ -84,38 +177,260 @@ offset_bottom = 21.0
 pivot_offset = Vector2(58.93457, 31.82312)
 stretch_mode = 4
 player_id = 2
-color_triangle = Color(0.8385079, 0.54624724, 0.046985842, 1)
+color_triangle = Color(0, 0.74509805, 0.15686275, 1)
 metadata/_edit_use_anchors_ = true
 
 [node name="B1" parent="MAP/P2_corner/ck_colorwheel_p2" index="2" unique_id=1180667163]
+offset_left = 47.0
+offset_top = -14.999995
+offset_right = 98.55556
+offset_bottom = 14.000005
 target_player_id = 1
 player_id = 2
-color = Color(0.89580363, 1.4439225e-06, 0.47495538, 1)
+color = Color(0.89411765, 0, 0.4745098, 1)
 
-[node name="TextureRect" type="TextureRect" parent="MAP" unique_id=935743379]
+[node name="B2" parent="MAP/P2_corner/ck_colorwheel_p2" index="3" unique_id=2003350973]
+offset_left = -1.0
+offset_top = -35.999996
+offset_right = 50.555557
+offset_bottom = -6.999996
+target_player_id = 3
+player_id = 2
+color = Color(0.7529412, 0.5921569, 0.19607843, 1)
+
+[node name="B3" parent="MAP/P2_corner/ck_colorwheel_p2" index="4" unique_id=10735722]
+offset_left = 69.0
+offset_top = 28.000006
+offset_right = 120.55556
+offset_bottom = 57.000008
+target_player_id = 4
+player_id = 2
+color = Color(0.85882354, 0, 0.23921569, 1)
+
+[node name="P3_corner" type="Node2D" parent="MAP" unique_id=1040538972]
+position = Vector2(-3, 662)
+rotation = -6.2831855
+scale = Vector2(1, -1)
+
+[node name="ck_counter_raw_p3" parent="MAP/P3_corner" unique_id=2086844658 instance=ExtResource("1_garfi")]
+position = Vector2(165.00008, 383.99997)
+
+[node name="TextureButton" parent="MAP/P3_corner/ck_counter_raw_p3" index="0" unique_id=811779522]
+offset_left = -160.00002
+offset_top = -43.99997
+offset_right = 164.99998
+offset_bottom = 47.00003
+player_id = 3
+
+[node name="ck_colorwheel_p3" parent="MAP/P3_corner" unique_id=2045227890 instance=ExtResource("4_yfnts")]
+position = Vector2(468, 401)
+
+[node name="TextureRect" parent="MAP/P3_corner/ck_colorwheel_p3" index="0" unique_id=2068625773]
+offset_left = -281.0
+offset_top = -291.0
+offset_right = 531.44446
+offset_bottom = 166.0
+stretch_mode = 0
+metadata/_edit_lock_ = true
+
+[node name="ColorStation_core" parent="MAP/P3_corner/ck_colorwheel_p3" index="1" unique_id=348024633]
+offset_left = 44.0
+offset_top = -65.0
+offset_right = 131.0
+offset_bottom = 21.0
+stretch_mode = 4
+player_id = 3
+color_triangle = Color(0.7529412, 0.5921569, 0.19607843, 1)
+
+[node name="B1" parent="MAP/P3_corner/ck_colorwheel_p3" index="2" unique_id=1180667163]
+offset_left = 39.00006
+offset_top = -6.000102
+offset_right = 90.55562
+offset_bottom = 22.999897
+target_player_id = 2
+player_id = 3
+color = Color(0, 0.74509805, 0.15686275, 1)
+
+[node name="B2" parent="MAP/P3_corner/ck_colorwheel_p3" index="3" unique_id=2003350973]
+offset_left = -1.999939
+offset_top = -34.000103
+offset_right = 49.55562
+offset_bottom = -5.000103
+target_player_id = 1
+player_id = 3
+color = Color(0.9764706, 0.36862746, 0.5882353, 1)
+
+[node name="B3" parent="MAP/P3_corner/ck_colorwheel_p3" index="4" unique_id=10735722]
+offset_left = 62.00006
+offset_top = 32.999897
+offset_right = 113.55562
+offset_bottom = 61.999897
+target_player_id = 4
+player_id = 3
+color = Color(0.85882354, 0, 0.23921569, 1)
+
+[node name="Ws_p1" parent="MAP/P3_corner" unique_id=238569920 instance=ExtResource("1_eba8u")]
+position = Vector2(-2, 8)
+
+[node name="TextureButton" parent="MAP/P3_corner/Ws_p1/ck_stove" parent_id_path=PackedInt32Array(238569920, 1326480911) index="0" unique_id=811779522]
+pivot_offset = Vector2(120, 68)
+texture_normal = ExtResource("3_xhenc")
+player_id = 3
+accepts = Array[StringName]([&"patty"])
+station_type = "Stove"
+
+[node name="Marker2D" parent="MAP/P3_corner/Ws_p1/ck_stove" parent_id_path=PackedInt32Array(238569920, 1326480911) index="1" unique_id=572269327]
+position = Vector2(-19.999878, 0)
+
+[node name="TextureButton" parent="MAP/P3_corner/Ws_p1/ck_cab" parent_id_path=PackedInt32Array(238569920, 166160954) index="0" unique_id=811779522]
+offset_left = -10.999924
+offset_top = 0.9999695
+offset_right = 323.2223
+offset_bottom = 188.99997
+player_id = 3
+
+[node name="ck_plate" parent="MAP/P3_corner" unique_id=904538337 node_paths=PackedStringArray("counter") instance=ExtResource("5_8eeqd")]
+position = Vector2(228, 355)
+player_id = 3
+counter = NodePath("../ck_counter_raw_p3/TextureButton")
+
+[node name="ck_toaster" parent="MAP/P3_corner" unique_id=1191201050 instance=ExtResource("4_dk3ut")]
+position = Vector2(121.00009, 516.99994)
+rotation = 3.1415925
+
+[node name="TextureButton" parent="MAP/P3_corner/ck_toaster" index="0" unique_id=811779522]
+player_id = 1
+station_type = "oven"
+
+[node name="P4_corner4" type="Node2D" parent="MAP" unique_id=428622895]
+position = Vector2(8, 677)
+scale = Vector2(1, -1)
+
+[node name="ck_colorquarter" parent="MAP/P4_corner4" unique_id=450418674 instance=ExtResource("12_cewws")]
+position = Vector2(1110, 250.00006)
+rotation = 0.80971843
+
+[node name="ColorStation_core" parent="MAP/P4_corner4/ck_colorquarter" index="1" unique_id=348024633]
+offset_left = -105.00105
+offset_top = 15.993187
+offset_right = -18.001053
+offset_bottom = 101.99319
+player_id = 4
+color_triangle = Color(0.7529412, 0.4509804, 1, 1)
+
+[node name="B1" parent="MAP/P4_corner4/ck_colorquarter" index="2" unique_id=1180667163]
+target_player_id = 3
+player_id = 2
+color = Color(0.89411765, 0, 0.4745098, 1)
+
+[node name="B2" parent="MAP/P4_corner4/ck_colorquarter" index="3" unique_id=2003350973]
+target_player_id = 4
+player_id = 2
+
+[node name="B3" parent="MAP/P4_corner4/ck_colorquarter" index="4" unique_id=10735722]
+target_player_id = 5
+player_id = 2
+color = Color(0.7529412, 0.4509804, 1, 1)
+
+[node name="Workstation2" parent="MAP/P4_corner4" unique_id=1496074260 instance=ExtResource("5_3oaxn")]
+position = Vector2(961, 16)
+
+[node name="TextureButton" parent="MAP/P4_corner4/Workstation2/ck_cutting" parent_id_path=PackedInt32Array(1496074260, 1326480911) index="0" unique_id=811779522]
+player_id = 2
+accepts = Array[StringName]([&"lettuce", &"bun_grp"])
+
+[node name="TextureButton" parent="MAP/P4_corner4/Workstation2/ck_cab" parent_id_path=PackedInt32Array(1496074260, 1731098412) index="0" unique_id=811779522]
+offset_left = -16.0
+offset_top = 5.0
+offset_right = 318.22223
+offset_bottom = 193.0
+player_id = 4
+
+[node name="ck_colorwheel_p2" parent="MAP/P4_corner4" unique_id=119128080 instance=ExtResource("4_yfnts")]
+position = Vector2(728, 274)
+rotation = 3.1415925
+
+[node name="TextureRect" parent="MAP/P4_corner4/ck_colorwheel_p2" index="0" unique_id=2068625773]
+offset_left = -281.0
+offset_top = -291.0
+offset_right = 531.44446
+offset_bottom = 166.0
+pivot_offset = Vector2(343.3484, 291.87814)
+stretch_mode = 0
+metadata/_edit_lock_ = true
+
+[node name="ColorStation_core" parent="MAP/P4_corner4/ck_colorwheel_p2" index="1" unique_id=348024633]
+offset_left = 44.0
+offset_top = -65.0
+offset_right = 131.0
+offset_bottom = 21.0
+pivot_offset = Vector2(58.93457, 31.82312)
+stretch_mode = 4
+player_id = 4
+color_triangle = Color(0.85882354, 0, 0.23921569, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="B1" parent="MAP/P4_corner4/ck_colorwheel_p2" index="2" unique_id=1180667163]
+offset_left = 41.0
+offset_right = 92.55556
+target_player_id = 1
+player_id = 4
+color = Color(0.89411765, 0, 0.4745098, 1)
+
+[node name="B2" parent="MAP/P4_corner4/ck_colorwheel_p2" index="3" unique_id=2003350973]
+offset_left = -4.0
+offset_top = -38.999996
+offset_right = 47.555557
+offset_bottom = -9.999996
+target_player_id = 2
+player_id = 4
+color = Color(0, 0.74509805, 0.15686275, 1)
+
+[node name="B3" parent="MAP/P4_corner4/ck_colorwheel_p2" index="4" unique_id=10735722]
+offset_left = 59.0
+offset_top = 28.000004
+offset_right = 110.55556
+offset_bottom = 57.000004
+target_player_id = 3
+player_id = 4
+color = Color(0.7529412, 0.5921569, 0.19607843, 1)
+
+[node name="bg" type="TextureRect" parent="MAP" unique_id=935743379]
+modulate = Color(0.62278056, 0.6107865, 0.60562885, 1)
 z_index = -5
 layout_mode = 0
 offset_right = 1192.0
 offset_bottom = 689.0
+mouse_filter = 2
 texture = ExtResource("2_hfwlw")
 metadata/_edit_lock_ = true
 
 [node name="DropPoints" type="Node" parent="MAP" unique_id=1834538268]
 
 [node name="receive_p1" type="Marker2D" parent="MAP/DropPoints" unique_id=1597281390]
-position = Vector2(539.925, 393.78)
+position = Vector2(567, 370)
 rotation = 3.1415925
 gizmo_extents = 45.1
 
 [node name="receive_p2" type="Marker2D" parent="MAP/DropPoints" unique_id=1419200493]
-position = Vector2(656.505, 283.335)
+position = Vector2(638, 293)
+rotation = 3.1415925
+gizmo_extents = 45.1
+
+[node name="receive_p3" type="Marker2D" parent="MAP/DropPoints" unique_id=1035529818]
+position = Vector2(568, 292)
+rotation = 3.1415925
+gizmo_extents = 45.1
+
+[node name="receive_p4" type="Marker2D" parent="MAP/DropPoints" unique_id=1383328620]
+position = Vector2(638, 370)
 rotation = 3.1415925
 gizmo_extents = 45.1
 
 [node name="Foods" type="Node" parent="MAP" unique_id=1786132463]
 
 [node name="Lettuce" parent="MAP/Foods" unique_id=619552322 instance=ExtResource("5_hbniw")]
-position = Vector2(375, 539)
+position = Vector2(350, 579)
 player_id = 1
 
 [node name="Patty" parent="MAP/Foods" unique_id=1227474943 instance=ExtResource("2_cala6")]
@@ -123,11 +438,54 @@ z_index = 1
 position = Vector2(978, 102)
 player_id = 2
 
+[node name="TextureButton" parent="MAP/Foods/Patty" index="0" unique_id=329364025]
+offset_left = -30.0
+offset_top = -30.0
+offset_right = 21.65541
+offset_bottom = 20.762619
+
+[node name="Patty2" parent="MAP/Foods" unique_id=220114103 instance=ExtResource("2_cala6")]
+z_index = 1
+position = Vector2(957, 627)
+player_id = 4
+
+[node name="TextureButton" parent="MAP/Foods/Patty2" index="0" unique_id=329364025]
+offset_left = -27.0
+offset_right = 24.65541
+
+[node name="bun_grp" parent="MAP/Foods" unique_id=718296248 instance=ExtResource("7_m61ik")]
+position = Vector2(421, 598)
+player_id = 1
+
+[node name="Lettuce2" parent="MAP/Foods" unique_id=660074942 instance=ExtResource("5_hbniw")]
+position = Vector2(329, 73)
+player_id = 3
+
+[node name="bun_grp2" parent="MAP/Foods" unique_id=563119518 instance=ExtResource("7_m61ik")]
+position = Vector2(413, 68)
+player_id = 3
+
+[editable path="MAP/P1_corner/ck_counter_raw_p1"]
 [editable path="MAP/P1_corner/ck_colorwheel_p1"]
 [editable path="MAP/P1_corner/Ws_p1"]
-[editable path="MAP/P1_corner/Ws_p1/Cabinet"]
 [editable path="MAP/P1_corner/Ws_p1/ck_stove"]
+[editable path="MAP/P1_corner/Ws_p1/ck_cab"]
+[editable path="MAP/P2_corner/ck_colorquarter"]
 [editable path="MAP/P2_corner/Workstation2"]
 [editable path="MAP/P2_corner/Workstation2/ck_cutting"]
+[editable path="MAP/P2_corner/Workstation2/ck_cab"]
+[editable path="MAP/P2_corner/Workstation2/ck_toaster"]
 [editable path="MAP/P2_corner/ck_colorwheel_p2"]
+[editable path="MAP/P3_corner/ck_counter_raw_p3"]
+[editable path="MAP/P3_corner/ck_colorwheel_p3"]
+[editable path="MAP/P3_corner/Ws_p1"]
+[editable path="MAP/P3_corner/Ws_p1/ck_stove"]
+[editable path="MAP/P3_corner/Ws_p1/ck_cab"]
+[editable path="MAP/P3_corner/ck_toaster"]
+[editable path="MAP/P4_corner4/ck_colorquarter"]
+[editable path="MAP/P4_corner4/Workstation2"]
+[editable path="MAP/P4_corner4/Workstation2/ck_cutting"]
+[editable path="MAP/P4_corner4/Workstation2/ck_cab"]
+[editable path="MAP/P4_corner4/ck_colorwheel_p2"]
 [editable path="MAP/Foods/Patty"]
+[editable path="MAP/Foods/Patty2"]

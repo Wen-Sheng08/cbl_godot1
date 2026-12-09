@@ -1,17 +1,13 @@
 [gd_scene format=3 uid="uid://dcxrthfow7lsp"]
 
-[ext_resource type="PackedScene" uid="uid://cah1a3hn5rydq" path="res://scenes/ck_cabinet.tscn" id="1_swk8h"]
 [ext_resource type="PackedScene" uid="uid://bprddqb46rdm6" path="res://scenes/ck_stove.tscn" id="2_ol55s"]
+[ext_resource type="PackedScene" uid="uid://ccb3vorc4u287" path="res://scenes/ck_cab.tscn" id="2_swk8h"]
+[ext_resource type="PackedScene" uid="uid://bp344yy4hrwjd" path="res://scenes/patty.tscn" id="3_ol55s"]
 
 [node name="Workstation2" type="Node2D" unique_id=394462624]
 
-[node name="Cabinet" parent="." unique_id=402736948 instance=ExtResource("1_swk8h")]
-position = Vector2(67, 77)
-scale = Vector2(0.52, 0.52)
-
 [node name="ck_cutting" parent="." unique_id=1326480911 instance=ExtResource("2_ol55s")]
 position = Vector2(-221, 64)
-script = null
 
 [node name="TextureButton" parent="ck_cutting" index="0" unique_id=811779522]
 offset_left = -138.0
@@ -22,4 +18,11 @@ player_id = 0
 cook_rate = 0.0
 station_type = "cutting"
 
+[node name="ck_cab" parent="." unique_id=1731098412 instance=ExtResource("2_swk8h")]
+position = Vector2(-143, -29)
+
+[node name="TextureButton" parent="ck_cab" index="0" unique_id=811779522]
+spawnables = Array[PackedScene]([ExtResource("3_ol55s")])
+
 [editable path="ck_cutting"]
+[editable path="ck_cab"]

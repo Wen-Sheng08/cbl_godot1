@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://ccb3vorc4u287"]
+
+[ext_resource type="PackedScene" uid="uid://bfqf654oakkl4" path="res://scenes/ck_entity.tscn" id="1_0oh8u"]
+[ext_resource type="Texture2D" uid="uid://b4mno2p86x3ii" path="res://assets/cabinet_mock1_open.png" id="2_7d5hg"]
+
+[node name="ck_cab" unique_id=1326480911 instance=ExtResource("1_0oh8u")]
+
+[node name="TextureButton" parent="." index="0" unique_id=811779522]
+offset_left = -167.0
+offset_top = -94.0
+offset_right = 167.22223
+offset_bottom = 94.0
+texture_normal = ExtResource("2_7d5hg")
+station_type = "cabinet"

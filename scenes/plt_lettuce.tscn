@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://chv6opbsbeu47"]
+
+[ext_resource type="PackedScene" uid="uid://que4h81tf8aq" path="res://scenes/plt_dummy.tscn" id="1_bgig1"]
+[ext_resource type="Texture2D" uid="uid://bfmrfkv4b3fa5" path="res://assets/chopped_gb_lettuce.png" id="2_bahyh"]
+
+[node name="plt_lettuce" unique_id=55825245 instance=ExtResource("1_bgig1")]
+food_type = "lettuce"
+
+[node name="TextureButton" parent="." index="0" unique_id=1083324311]
+offset_left = -88.0
+offset_top = -49.0
+offset_right = 86.22223
+offset_bottom = 49.0
+texture_normal = ExtResource("2_bahyh")

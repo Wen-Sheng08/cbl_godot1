@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://cuuobmif2ibgc"]
+
+[ext_resource type="Script" uid="uid://cv2mkusa2lomj" path="res://scripts/ck_plating_window.gd" id="1_u2ltr"]
+[ext_resource type="PackedScene" uid="uid://cksp5ytiucted" path="res://scenes/plt_plate.tscn" id="2_28qqv"]
+[ext_resource type="PackedScene" uid="uid://dx02munk2xs0c" path="res://scenes/plt_patty.tscn" id="3_kxesm"]
+
+[node name="ck_plating_wndw" type="Node2D" unique_id=785689968]
+z_index = 5
+script = ExtResource("1_u2ltr")
+
+[node name="Panel" type="Panel" parent="." unique_id=1364776734]
+z_index = -4
+offset_right = 474.0
+offset_bottom = 261.0
+
+[node name="plt_plate" parent="Panel" unique_id=1647881280 instance=ExtResource("2_28qqv")]
+z_index = 1
+position = Vector2(34, 114)
+
+[node name="plt_patty" parent="Panel" unique_id=55825245 instance=ExtResource("3_kxesm")]
+visible = false
+position = Vector2(348, 44)
+
+[node name="Label" type="Label" parent="Panel" unique_id=664821923]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 5.0
+offset_right = 162.0
+offset_bottom = 28.0
+text = "Create your burger!"
+
+[node name="Close" type="Button" parent="Panel" unique_id=1720631760]
+layout_mode = 0
+offset_left = 424.0
+offset_top = 4.0
+offset_right = 459.0
+offset_bottom = 38.0
+text = "X"
+
+[node name="ingredient_area" type="Control" parent="Panel" unique_id=73380958]
+anchors_preset = 0
+offset_left = 255.0
+offset_right = 419.0
+offset_bottom = 261.0
+
+[node name="create" type="Button" parent="Panel" unique_id=1022349916]
+layout_mode = 0
+offset_left = 132.0
+offset_top = 206.0
+offset_right = 224.0
+offset_bottom = 257.0
+text = "Finish burger!"
+
+[connection signal="pressed" from="Panel/Close" to="." method="_on_close_pressed"]
+[connection signal="pressed" from="Panel/create" to="." method="_on_create_pressed"]
+
+[editable path="Panel/plt_plate"]

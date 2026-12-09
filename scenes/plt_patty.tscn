@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://dx02munk2xs0c"]
+
+[ext_resource type="PackedScene" uid="uid://que4h81tf8aq" path="res://scenes/plt_dummy.tscn" id="1_u60j4"]
+[ext_resource type="Texture2D" uid="uid://buod4mmyd84f0" path="res://assets/patty_mock_1.png" id="2_jgrj8"]
+
+[node name="plt_patty" unique_id=55825245 instance=ExtResource("1_u60j4")]
+food_type = "patty"
+
+[node name="TextureButton" parent="." index="0" unique_id=1083324311]
+offset_left = -47.0
+offset_top = -45.0
+offset_right = 47.510544
+offset_bottom = 48.0
+texture_normal = ExtResource("2_jgrj8")
+stretch_mode = 0

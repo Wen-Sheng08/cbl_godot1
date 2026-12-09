@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://b0sjyrhw6gwun"]
+
+[ext_resource type="PackedScene" uid="uid://bfqf654oakkl4" path="res://scenes/ck_entity.tscn" id="1_jpbfj"]
+[ext_resource type="Texture2D" uid="uid://b82n4nllps475" path="res://assets/counter_raw.png" id="2_sudn4"]
+
+[node name="ck_counter_raw" unique_id=1326480911 instance=ExtResource("1_jpbfj")]
+
+[node name="TextureButton" parent="." index="0" unique_id=811779522]
+offset_left = -161.0
+offset_top = -45.0
+offset_right = 164.0
+offset_bottom = 46.0
+texture_normal = ExtResource("2_sudn4")
+stretch_mode = 0
+station_type = "counter"

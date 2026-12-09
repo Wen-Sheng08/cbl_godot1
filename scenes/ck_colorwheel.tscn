@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://buod4mmyd84f0" path="res://assets/patty_mock_1.png" id="4_6pwml"]
 [ext_resource type="Script" uid="uid://hvkbvqtepmud" path="res://scripts/send_button.gd" id="5_qyyfk"]
 
-[node name="ck_entity" type="Node2D" unique_id=1326480911]
+[node name="ck_colorquarter" type="Node2D" unique_id=1326480911]
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=2068625773]
 offset_left = -345.0
@@ -29,12 +29,35 @@ ignore_texture_size = true
 stretch_mode = 0
 script = ExtResource("3_qyyfk")
 color_triangle = Color(0.9762024, 0.36889678, 0.58991694, 1)
+help_msg = "Can't move that!"
 
 [node name="B1" type="TextureButton" parent="." unique_id=1180667163 node_paths=PackedStringArray("station")]
-offset_left = -19.0
-offset_top = -12.0
-offset_right = 32.555557
-offset_bottom = 17.0
+offset_left = -20.0
+offset_top = -17.0
+offset_right = 31.555557
+offset_bottom = 12.0
+texture_normal = ExtResource("4_6pwml")
+ignore_texture_size = true
+stretch_mode = 4
+script = ExtResource("5_qyyfk")
+station = NodePath("../ColorStation_core")
+
+[node name="B2" type="TextureButton" parent="." unique_id=2003350973 node_paths=PackedStringArray("station")]
+offset_left = -65.0
+offset_top = -42.0
+offset_right = -13.444443
+offset_bottom = -13.0
+texture_normal = ExtResource("4_6pwml")
+ignore_texture_size = true
+stretch_mode = 4
+script = ExtResource("5_qyyfk")
+station = NodePath("../ColorStation_core")
+
+[node name="B3" type="TextureButton" parent="." unique_id=10735722 node_paths=PackedStringArray("station")]
+offset_left = 6.0
+offset_top = 29.0
+offset_right = 57.555557
+offset_bottom = 58.0
 texture_normal = ExtResource("4_6pwml")
 ignore_texture_size = true
 stretch_mode = 4
