@@ -7,12 +7,16 @@ extends TextureButton
 @export var help_msg: String
 
 var current_food = null
+var foods = []
 
 func _move_food(food):
-	var target = global_position #+ size / 2 - food.size / 2
-	create_tween().tween_property(food, "global_position", target, 0.3)
-	current_food = food
+
+	var drop_point = get_tree().current_scene.find_child("receive_p" + str(player_id), true, false)
+	if drop_point:
+		create_tween().tween_property(food, "global_position", drop_point.global_position, 0.3)
+	
 	food.current_station = self
+	current_food = food
 
 func _ready() -> void:
 	pressed.connect(_on_pressed)
@@ -20,6 +24,7 @@ func _ready() -> void:
 
 func _on_pressed() -> void:
 	var food = Food.selected_by_player.get(player_id, null)
+	print(food)
 	if food == null:
 		print("food is null")
 		return
@@ -30,3 +35,6 @@ func _on_pressed() -> void:
 	_move_food(food)
 
 	Food.selected_by_player[player_id] = null
+
+func remove_food(food) -> void:
+	foods.erase(food)

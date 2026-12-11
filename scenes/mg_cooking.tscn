@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://bmgyvgrej8v5g" path="res://scenes/lettuce.tscn" id="5_hbniw"]
 [ext_resource type="PackedScene" uid="uid://b0njpmkj6qlw4" path="res://scenes/buns_grp.tscn" id="7_m61ik"]
 [ext_resource type="PackedScene" uid="uid://dvh1ey8ykgq2f" path="res://scenes/ck_colorout.tscn" id="12_cewws"]
+[ext_resource type="Texture2D" uid="uid://djiy7ubl2ioxx" path="res://assets/black_bar_png.jpeg" id="14_2vi4i"]
 
 [node name="MgCook" type="Node2D" unique_id=1619484958]
 script = ExtResource("1_hhwmg")
@@ -56,15 +57,16 @@ player_id = 1
 color_triangle = Color(0.9764706, 0.36862746, 0.5882353, 1)
 
 [node name="B1" parent="MAP/P1_corner/ck_colorwheel_p1" index="2" unique_id=1180667163]
-offset_left = 39.0
-offset_top = -14.0
-offset_right = 90.55556
-offset_bottom = 15.0
+offset_left = 17.0
+offset_top = -26.0
+offset_right = 68.55556
+offset_bottom = 3.0
 target_player_id = 2
 player_id = 1
 color = Color(0, 0.74509805, 0.15686275, 1)
 
 [node name="B2" parent="MAP/P1_corner/ck_colorwheel_p1" index="3" unique_id=2003350973]
+visible = false
 offset_left = -9.0
 offset_top = -34.0
 offset_right = 42.555557
@@ -74,10 +76,10 @@ player_id = 1
 color = Color(0.7529412, 0.5921569, 0.19607843, 1)
 
 [node name="B3" parent="MAP/P1_corner/ck_colorwheel_p1" index="4" unique_id=10735722]
-offset_left = 58.0
-offset_top = 39.0
-offset_right = 109.55556
-offset_bottom = 68.0
+offset_left = 56.0
+offset_top = 11.0
+offset_right = 107.55556
+offset_bottom = 40.0
 target_player_id = 4
 player_id = 1
 color = Color(0.85882354, 0, 0.23921569, 1)
@@ -101,6 +103,9 @@ offset_top = 6.0
 offset_right = 337.22223
 offset_bottom = 194.0
 player_id = 1
+
+[node name="Marker2D" parent="MAP/P1_corner/Ws_p1/ck_cab" parent_id_path=PackedInt32Array(394462624, 166160954) index="1" unique_id=572269327]
+position = Vector2(171, 90)
 
 [node name="ck_plate" parent="MAP/P1_corner" unique_id=374232194 node_paths=PackedStringArray("counter") instance=ExtResource("5_8eeqd")]
 position = Vector2(228, 355)
@@ -143,6 +148,9 @@ position = Vector2(961, 16)
 player_id = 2
 accepts = Array[StringName]([&"lettuce", &"bun_grp"])
 
+[node name="Marker2D" parent="MAP/P2_corner/Workstation2/ck_cutting" parent_id_path=PackedInt32Array(34602559, 1326480911) index="1" unique_id=572269327]
+position = Vector2(-65, 6)
+
 [node name="ck_cab" parent="MAP/P2_corner/Workstation2" index="1" unique_id=1731098412]
 position = Vector2(13, 74)
 
@@ -181,15 +189,16 @@ color_triangle = Color(0, 0.74509805, 0.15686275, 1)
 metadata/_edit_use_anchors_ = true
 
 [node name="B1" parent="MAP/P2_corner/ck_colorwheel_p2" index="2" unique_id=1180667163]
-offset_left = 47.0
-offset_top = -14.999995
-offset_right = 98.55556
-offset_bottom = 14.000005
+offset_left = 22.000004
+offset_top = -34.0
+offset_right = 73.55556
+offset_bottom = -5.0
 target_player_id = 1
 player_id = 2
 color = Color(0.89411765, 0, 0.4745098, 1)
 
 [node name="B2" parent="MAP/P2_corner/ck_colorwheel_p2" index="3" unique_id=2003350973]
+visible = false
 offset_left = -1.0
 offset_top = -35.999996
 offset_right = 50.555557
@@ -199,10 +208,10 @@ player_id = 2
 color = Color(0.7529412, 0.5921569, 0.19607843, 1)
 
 [node name="B3" parent="MAP/P2_corner/ck_colorwheel_p2" index="4" unique_id=10735722]
-offset_left = 69.0
-offset_top = 28.000006
-offset_right = 120.55556
-offset_bottom = 57.000008
+offset_left = 60.000004
+offset_top = 5.000004
+offset_right = 111.55556
+offset_bottom = 34.000008
 target_player_id = 4
 player_id = 2
 color = Color(0.85882354, 0, 0.23921569, 1)
@@ -243,15 +252,16 @@ player_id = 3
 color_triangle = Color(0.7529412, 0.5921569, 0.19607843, 1)
 
 [node name="B1" parent="MAP/P3_corner/ck_colorwheel_p3" index="2" unique_id=1180667163]
-offset_left = 39.00006
-offset_top = -6.000102
-offset_right = 90.55562
-offset_bottom = 22.999897
+offset_left = 8.000057
+offset_top = -29.000095
+offset_right = 59.555614
+offset_bottom = -9.536743e-05
 target_player_id = 2
 player_id = 3
 color = Color(0, 0.74509805, 0.15686275, 1)
 
 [node name="B2" parent="MAP/P3_corner/ck_colorwheel_p3" index="3" unique_id=2003350973]
+visible = false
 offset_left = -1.999939
 offset_top = -34.000103
 offset_right = 49.55562
@@ -261,10 +271,10 @@ player_id = 3
 color = Color(0.9764706, 0.36862746, 0.5882353, 1)
 
 [node name="B3" parent="MAP/P3_corner/ck_colorwheel_p3" index="4" unique_id=10735722]
-offset_left = 62.00006
-offset_top = 32.999897
-offset_right = 113.55562
-offset_bottom = 61.999897
+offset_left = 55.000057
+offset_top = 9.999899
+offset_right = 106.55562
+offset_bottom = 38.9999
 target_player_id = 4
 player_id = 3
 color = Color(0.85882354, 0, 0.23921569, 1)
@@ -339,6 +349,9 @@ position = Vector2(961, 16)
 player_id = 2
 accepts = Array[StringName]([&"lettuce", &"bun_grp"])
 
+[node name="Marker2D" parent="MAP/P4_corner4/Workstation2/ck_cutting" parent_id_path=PackedInt32Array(1496074260, 1326480911) index="1" unique_id=572269327]
+position = Vector2(-67, -6)
+
 [node name="TextureButton" parent="MAP/P4_corner4/Workstation2/ck_cab" parent_id_path=PackedInt32Array(1496074260, 1731098412) index="0" unique_id=811779522]
 offset_left = -16.0
 offset_top = 5.0
@@ -371,13 +384,16 @@ color_triangle = Color(0.85882354, 0, 0.23921569, 1)
 metadata/_edit_use_anchors_ = true
 
 [node name="B1" parent="MAP/P4_corner4/ck_colorwheel_p2" index="2" unique_id=1180667163]
-offset_left = 41.0
-offset_right = 92.55556
+offset_left = 16.000002
+offset_top = -33.000004
+offset_right = 67.55556
+offset_bottom = -4.000004
 target_player_id = 1
 player_id = 4
 color = Color(0.89411765, 0, 0.4745098, 1)
 
 [node name="B2" parent="MAP/P4_corner4/ck_colorwheel_p2" index="3" unique_id=2003350973]
+visible = false
 offset_left = -4.0
 offset_top = -38.999996
 offset_right = 47.555557
@@ -387,10 +403,10 @@ player_id = 4
 color = Color(0, 0.74509805, 0.15686275, 1)
 
 [node name="B3" parent="MAP/P4_corner4/ck_colorwheel_p2" index="4" unique_id=10735722]
-offset_left = 59.0
-offset_top = 28.000004
-offset_right = 110.55556
-offset_bottom = 57.000004
+offset_left = 58.000004
+offset_top = 12.000004
+offset_right = 109.55556
+offset_bottom = 41.000004
 target_player_id = 3
 player_id = 4
 color = Color(0.7529412, 0.5921569, 0.19607843, 1)
@@ -464,6 +480,120 @@ player_id = 3
 [node name="bun_grp2" parent="MAP/Foods" unique_id=563119518 instance=ExtResource("7_m61ik")]
 position = Vector2(413, 68)
 player_id = 3
+
+[node name="black_bar2" type="TextureRect" parent="MAP" unique_id=599412269]
+layout_mode = 0
+offset_left = 607.0
+offset_top = -102.0
+offset_right = 945.3929
+offset_bottom = -89.0
+rotation = 1.5707598
+mouse_filter = 2
+texture = ExtResource("14_2vi4i")
+expand_mode = 1
+
+[node name="black_bar4" type="TextureRect" parent="MAP" unique_id=2088779418]
+layout_mode = 0
+offset_left = 608.0
+offset_top = 422.0
+offset_right = 946.3929
+offset_bottom = 435.0
+rotation = 1.5707598
+mouse_filter = 2
+texture = ExtResource("14_2vi4i")
+expand_mode = 1
+
+[node name="black_bar" type="TextureRect" parent="MAP" unique_id=491015742]
+layout_mode = 0
+offset_left = -13.0
+offset_top = 324.0
+offset_right = 510.0
+offset_bottom = 337.0
+mouse_filter = 2
+texture = ExtResource("14_2vi4i")
+expand_mode = 1
+
+[node name="black_bar3" type="TextureRect" parent="MAP" unique_id=1512069437]
+layout_mode = 0
+offset_left = 691.0
+offset_top = 325.0
+offset_right = 1214.0
+offset_bottom = 338.0
+mouse_filter = 2
+texture = ExtResource("14_2vi4i")
+expand_mode = 1
+
+[node name="black_bar5" type="TextureRect" parent="MAP" unique_id=1601176753]
+self_modulate = Color(0.337029, 0.5432122, 1, 1)
+layout_mode = 0
+offset_left = 456.0
+offset_top = 384.0
+offset_right = 735.2745
+offset_bottom = 397.0
+rotation = -0.8141125
+mouse_filter = 2
+texture = ExtResource("14_2vi4i")
+expand_mode = 1
+
+[node name="black_bar6" type="TextureRect" parent="MAP" unique_id=1564748646]
+self_modulate = Color(0.337029, 0.5432122, 1, 1)
+layout_mode = 0
+offset_left = 547.0
+offset_top = 474.0
+offset_right = 826.2745
+offset_bottom = 487.0
+rotation = -0.8141125
+mouse_filter = 2
+texture = ExtResource("14_2vi4i")
+expand_mode = 1
+
+[node name="black_bar7" type="TextureRect" parent="MAP" unique_id=79900891]
+self_modulate = Color(0.9300985, 0.36136246, 0.18109116, 1)
+layout_mode = 0
+offset_left = 590.0167
+offset_top = 241.01163
+offset_right = 657.8757
+offset_bottom = 254.01163
+rotation = -2.3662114
+mouse_filter = 2
+texture = ExtResource("14_2vi4i")
+expand_mode = 1
+
+[node name="black_bar8" type="TextureRect" parent="MAP" unique_id=2092111558]
+self_modulate = Color(0.9300985, 0.36136246, 0.18109116, 1)
+layout_mode = 0
+offset_left = 739.0
+offset_top = 388.0
+offset_right = 806.85895
+offset_bottom = 401.0
+rotation = -2.3662114
+mouse_filter = 2
+texture = ExtResource("14_2vi4i")
+expand_mode = 1
+
+[node name="black_bar9" type="TextureRect" parent="MAP" unique_id=494131795]
+self_modulate = Color(0.9300985, 0.36136246, 0.18109116, 1)
+layout_mode = 0
+offset_left = 503.46173
+offset_top = 332.7845
+offset_right = 571.3207
+offset_bottom = 345.7845
+rotation = -2.3662114
+mouse_filter = 2
+texture = ExtResource("14_2vi4i")
+expand_mode = 1
+
+[node name="black_bar10" type="TextureRect" parent="MAP" unique_id=113798515]
+self_modulate = Color(0.9300985, 0.36136246, 0.18109116, 1)
+layout_mode = 0
+offset_left = 652.445
+offset_top = 479.77286
+offset_right = 720.30396
+offset_bottom = 492.77286
+rotation = -2.3662114
+mouse_filter = 2
+texture = ExtResource("14_2vi4i")
+expand_mode = 1
 
 [editable path="MAP/P1_corner/ck_counter_raw_p1"]
 [editable path="MAP/P1_corner/ck_colorwheel_p1"]
