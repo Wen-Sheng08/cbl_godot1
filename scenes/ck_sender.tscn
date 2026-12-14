@@ -1,0 +1,116 @@
+[gd_scene format=3 uid="uid://cactquurrlgud"]
+
+[ext_resource type="Texture2D" uid="uid://ca4v2h488cn5n" path="res://assets/sender_doublebase.png" id="1_xqp2i"]
+[ext_resource type="Texture2D" uid="uid://d2w742eyibq7y" path="res://assets/flag1.png" id="2_37kg6"]
+[ext_resource type="Texture2D" uid="uid://cesw3807610h6" path="res://assets/stick1.png" id="3_8m6vn"]
+[ext_resource type="Texture2D" uid="uid://duax7t5noo274" path="res://assets/flag_paper_white.png" id="4_hoxlh"]
+
+[node name="ck_sender" type="Node2D" unique_id=169541536]
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=673856888]
+offset_right = 184.0
+offset_bottom = 184.0
+texture = ExtResource("1_xqp2i")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="flag_button" type="TextureRect" parent="." unique_id=760829434]
+offset_left = 72.0
+offset_top = 114.0
+offset_right = 82.0
+offset_bottom = 124.0
+texture = ExtResource("2_37kg6")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="flag_button2" type="TextureRect" parent="." unique_id=489928719]
+offset_left = 95.0
+offset_top = 115.0
+offset_right = 105.0
+offset_bottom = 125.0
+texture = ExtResource("2_37kg6")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="flag_button3" type="TextureRect" parent="." unique_id=614080820]
+offset_left = 80.99996
+offset_top = 76.028496
+offset_right = 90.99996
+offset_bottom = 86.028496
+rotation = -3.138739
+texture = ExtResource("2_37kg6")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="flag_button4" type="TextureRect" parent="." unique_id=810248860]
+offset_left = 103.99996
+offset_top = 77.028496
+offset_right = 113.99996
+offset_bottom = 87.028496
+rotation = -3.138739
+texture = ExtResource("2_37kg6")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="flag" type="Node2D" parent="." unique_id=1175282806]
+
+[node name="TextureRect3" type="TextureRect" parent="flag" unique_id=596036308]
+offset_left = 41.0
+offset_top = 47.0
+offset_right = 63.0
+offset_bottom = 69.0
+texture = ExtResource("3_8m6vn")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TextureRect2" type="TextureRect" parent="flag" unique_id=1170541477]
+offset_left = 32.0
+offset_top = 44.0
+offset_right = 57.0
+offset_bottom = 69.0
+texture = ExtResource("4_hoxlh")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="flag2" type="Node2D" parent="." unique_id=997735640]
+
+[node name="TextureRect3" type="TextureRect" parent="flag2" unique_id=1951696647]
+offset_left = 40.966297
+offset_top = 103.0
+offset_right = 62.966297
+offset_bottom = 125.0
+texture = ExtResource("3_8m6vn")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TextureRect2" type="TextureRect" parent="flag2" unique_id=508339480]
+offset_left = 58.9663
+offset_top = 139.00002
+offset_right = 83.96629
+offset_bottom = 164.00002
+rotation = -3.0896676
+texture = ExtResource("4_hoxlh")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="flag3" type="Node2D" parent="." unique_id=932380412]
+
+[node name="TextureRect3" type="TextureRect" parent="flag3" unique_id=2082207642]
+offset_left = 132.82729
+offset_top = 54.74521
+offset_right = 147.82405
+offset_bottom = 69.741974
+rotation = 1.4582896
+texture = ExtResource("3_8m6vn")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TextureRect2" type="TextureRect" parent="flag3" unique_id=1296117204]
+offset_left = 135.0
+offset_top = 52.0
+offset_right = 152.19193
+offset_bottom = 69.191925
+rotation = -4.7869143
+texture = ExtResource("4_hoxlh")
+expand_mode = 1
+stretch_mode = 5

@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://bik12y41t7lv7"]
+
+[ext_resource type="PackedScene" uid="uid://dhrljelrby8s0" path="res://scenes/food.tscn" id="1_k8083"]
+[ext_resource type="Texture2D" uid="uid://caqv0j65ahqju" path="res://assets/patty_white.png" id="2_weq3m"]
+[ext_resource type="Script" uid="uid://drjatyqe3ps0v" path="res://scripts/patty.gd" id="3_gtegq"]
+[ext_resource type="Script" uid="uid://cvbiumyvacedd" path="res://scripts/patty_debug.gd" id="4_h7sx8"]
+[ext_resource type="Texture2D" uid="uid://b7x18oglgrn11" path="res://assets/solid_white_patty.png" id="5_q648l"]
+[ext_resource type="Texture2D" uid="uid://cqdjs0tdvgwom" path="res://assets/mold.png" id="6_weq3m"]
+
+[node name="Patty" unique_id=1227474943 instance=ExtResource("1_k8083")]
+food_type = "patty"
+
+[node name="TextureButton" parent="." index="0" unique_id=329364025]
+offset_left = -28.0
+offset_top = -28.0
+offset_right = 23.65541
+offset_bottom = 22.762619
+scale = Vector2(1.119627, 1.103174)
+texture_normal = ExtResource("2_weq3m")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("3_gtegq")
+cooked_color = Color(0.45490196, 0.22352941, 0.05490196, 1)
+raw_color = Color(0.9843137, 0.40784314, 0.4, 1)
+
+[node name="Label" type="Label" parent="TextureButton" index="0" unique_id=507355664]
+visible = false
+layout_mode = 0
+offset_left = 33.939877
+offset_top = 27.194262
+offset_right = 73.93988
+offset_bottom = 50.19426
+script = ExtResource("4_h7sx8")
+
+[node name="TextureRect" type="TextureRect" parent="TextureButton" index="1" unique_id=1161468071]
+z_index = -1
+layout_mode = 0
+offset_top = 0.90647477
+offset_right = 50.909813
+offset_bottom = 49.856144
+mouse_filter = 2
+texture = ExtResource("5_q648l")
+expand_mode = 1
+
+[node name="TextureRect2" type="TextureRect" parent="TextureButton" index="2" unique_id=516114159]
+layout_mode = 0
+offset_left = -6.2520823
+offset_top = -8.1582775
+offset_right = 55.375587
+offset_bottom = 53.46939
+texture = ExtResource("6_weq3m")
+expand_mode = 1
+stretch_mode = 5

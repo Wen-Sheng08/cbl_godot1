@@ -8,10 +8,10 @@
 food_type = "buns_top"
 
 [node name="TextureButton" parent="." index="0" unique_id=329364025]
-offset_left = 1.9073486e-06
-offset_top = 0.0
-offset_right = 159.69395
-offset_bottom = 157.74649
+offset_left = -25.0
+offset_top = -29.999998
+offset_right = 134.69395
+offset_bottom = 127.74649
 texture_normal = ExtResource("2_7j30h")
 ignore_texture_size = true
 stretch_mode = 5

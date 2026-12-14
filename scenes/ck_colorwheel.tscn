@@ -16,7 +16,6 @@ offset_bottom = 164.0
 mouse_filter = 2
 texture = ExtResource("3_6pwml")
 expand_mode = 1
-stretch_mode = 5
 metadata/_edit_use_anchors_ = true
 
 [node name="ColorStation_core" type="TextureButton" parent="." unique_id=348024633]

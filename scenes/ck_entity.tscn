@@ -4,7 +4,14 @@
 
 [node name="ck_entity" type="Node2D" unique_id=1326480911]
 
-[node name="TextureButton" type="TextureButton" parent="." unique_id=811779522]
+[node name="Control" type="Control" parent="." unique_id=1542276958]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="TextureButton" type="TextureButton" parent="Control" unique_id=811779522]
+layout_mode = 0
 offset_left = -399.0
 offset_top = -232.0
 offset_right = 425.88892
