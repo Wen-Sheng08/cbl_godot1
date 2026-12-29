@@ -1,21 +1,25 @@
 [gd_scene format=3 uid="uid://btnlg61j4ixcl"]
 
-[ext_resource type="Script" uid="uid://bonrpjf1m3n1l" path="res://scenes/laundry_game.gd" id="1_ma0ha"]
+[ext_resource type="Script" uid="uid://bonrpjf1m3n1l" path="res://scripts/laundry_game.gd" id="1_ma0ha"]
 [ext_resource type="Texture2D" uid="uid://l0la0dtnraav" path="res://assets/cardboard-wallpaper-template.jpg" id="2_26pat"]
 [ext_resource type="Texture2D" uid="uid://r5s6vk1yw230" path="res://assets/yellow_shirt.png" id="2_fbkrm"]
 [ext_resource type="Texture2D" uid="uid://dprkw1nvw21ss" path="res://assets/clothing_basket.png" id="3_e6wxn"]
-[ext_resource type="Texture2D" uid="uid://mv5uguvv5cpw" path="res://assets/pink-shirt.png" id="4_jx17t"]
+[ext_resource type="Texture2D" uid="uid://b2wku1ww8ruo7" path="res://assets/pink_shirt.png" id="3_fbkrm"]
+[ext_resource type="Texture2D" uid="uid://c3ygvoqcutidk" path="res://assets/red_shirt.png" id="4_hjpl8"]
 [ext_resource type="Texture2D" uid="uid://cyryowdjm2qrq" path="res://assets/pinching_hand.png" id="5_fbkrm"]
 [ext_resource type="Texture2D" uid="uid://pkdec5s1afwk" path="res://assets/clothes_stack.png" id="6_hjpl8"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ynijo"]
-size = Vector2(233.94373, 250.17319)
+size = Vector2(236.22131, 280.38446)
 
 [node name="laundry_game" type="Node2D" unique_id=1501117686]
 script = ExtResource("1_ma0ha")
-clothes = Array[Texture2D]([ExtResource("2_fbkrm"), ExtResource("4_jx17t"), ExtResource("2_fbkrm")])
-colors = Array[String](["\"Yellow\"", "\"Pink\"", "\"Yellow\""])
-hand_speed = 0.6
+clothes = Array[Texture2D]([ExtResource("2_fbkrm"), ExtResource("3_fbkrm"), ExtResource("2_fbkrm"), ExtResource("4_hjpl8"), ExtResource("4_hjpl8")])
+colors = Array[String](["Yellow", "Pink", "Yellow", "Red", "Red"])
+answer_time = 1.5
+hand_speed = 0.2
+time_less_each_round = 0.15
+shortest_time = 0.7
 
 [node name="Background" type="Sprite2D" parent="." unique_id=48144969]
 position = Vector2(554, 329.00003)
@@ -36,7 +40,7 @@ scale = Vector2(0.075300545, 0.075300545)
 texture = ExtResource("3_e6wxn")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Baskets/Red" unique_id=1351564729]
-position = Vector2(64.18006, 561.2477)
+position = Vector2(71.68005, 551.7477)
 rotation = 0.76251405
 shape = SubResource("RectangleShape2D_ynijo")
 
@@ -52,8 +56,8 @@ scale = Vector2(0.075300545, 0.075300545)
 texture = ExtResource("3_e6wxn")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Baskets/Pink" unique_id=1884442466]
-position = Vector2(64.18006, 561.2477)
-rotation = 0.76251405
+position = Vector2(66.29069, 559.0383)
+rotation = 0.762514
 shape = SubResource("RectangleShape2D_ynijo")
 
 [node name="Green" type="Area2D" parent="Baskets" unique_id=426427768]
@@ -92,7 +96,7 @@ shape = SubResource("RectangleShape2D_ynijo")
 
 [node name="Item" type="Sprite2D" parent="Clothing" unique_id=594856159]
 position = Vector2(599, 243)
-scale = Vector2(0.26117966, 0.26117966)
+scale = Vector2(0.411, 0.411)
 
 [node name="yellow_shirt" type="Sprite2D" parent="Clothing" unique_id=1989991339]
 visible = false
@@ -106,7 +110,7 @@ scale = Vector2(0.35999876, 0.35999876)
 texture = ExtResource("5_fbkrm")
 
 [node name="Pile" type="Sprite2D" parent="." unique_id=1266492185]
-position = Vector2(583.00006, 630)
+position = Vector2(597, 621)
 scale = Vector2(0.48105568, 0.48105568)
 texture = ExtResource("6_hjpl8")
 
@@ -119,12 +123,15 @@ offset_right = 40.0
 offset_bottom = 40.0
 mouse_filter = 2
 
-[node name="Red" type="Label" parent="UI/Scores" unique_id=2078089248]
+[node name="Scoreboard" type="Label" parent="UI/Scores" unique_id=2078089248]
 layout_mode = 0
-offset_left = 26.0
-offset_top = 589.0
-offset_right = 66.0
-offset_bottom = 612.0
+offset_left = 17.0
+offset_top = 353.0
+offset_right = 57.0
+offset_bottom = 376.0
+rotation = -1.5772117
+scale = Vector2(2.6089811, 2.1841166)
+theme_override_font_sizes/font_size = 35
 
 [node name="Pink" type="Label" parent="UI/Scores" unique_id=1915988386]
 layout_mode = 0
@@ -146,15 +153,19 @@ offset_right = 1131.0
 offset_bottom = 70.0
 
 [node name="Message" type="Label" parent="UI" unique_id=1919992741]
-offset_right = 40.0
-offset_bottom = 23.0
+offset_left = 470.0
+offset_top = 214.0
+offset_right = 702.0
+offset_bottom = 358.0
 
 [node name="TimerBar" type="ProgressBar" parent="UI" unique_id=77059028]
-offset_left = 707.0
-offset_top = -7.9999695
-offset_right = 745.3197
-offset_bottom = 19.00003
+offset_left = 1152.0
+offset_top = 206.0
+offset_right = 1190.3197
+offset_bottom = 215.78693
+rotation = 1.5705355
 scale = Vector2(4.879999, 4.879999)
 mouse_filter = 2
+show_percentage = false
 
 [node name="RoundTimer" type="Timer" parent="." unique_id=1763530964]

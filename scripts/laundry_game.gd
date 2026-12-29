@@ -6,13 +6,18 @@ extends Node2D
 @export var colors: Array[String] = []
 
 # Numbers you can change.
-@export var answer_time: float = 2.5
+@export var answer_time: float
 @export var wait_time: float = 1.0
 @export var hand_speed: float = 0.3
 @export var points_for_right: int = 1
 @export var points_for_wrong: int = 1
+@export var wrong_wait_time: float = 2.0
+@export var shake_distance: float = 15.0
+@export var time_less_each_round: float = 0.1
+@export var shortest_time: float = 1.0
+var next_delay = 0.0
 
-var scores = {"Red": 0, "Yellow": 0, "Pink": 0, "Green": 0}
+var scores = 0
 var already_clicked = []   # players who were wrong this round
 var round_number = 0
 var can_click = false
@@ -41,7 +46,9 @@ func _process(_delta):
 
 
 func next_round():
-	await get_tree().create_timer(wait_time).timeout
+	var delay = wait_time + next_delay
+	next_delay = 0.0
+	await get_tree().create_timer(delay).timeout
 	$Clothing.hide()
 
 	# Stop when the list is finished.
@@ -61,6 +68,7 @@ func next_round():
 	await tween.finished
 
 	can_click = true
+	$UI/TimerBar.max_value = answer_time
 	$RoundTimer.start(answer_time)
 
 
@@ -91,10 +99,53 @@ func check_click(event, player):
 		return
 	if not can_click or player in already_clicked:
 		return
-	if player == colors[round_number]:
-		scores[player] += points_for_right
+	#print(type_string(typeof(player)))
+	if str(player) == colors[round_number]:
+		scores += points_for_right
 		update_scores()
-		end_round(player + " gets a point!")
+		# Stop the game while the clothing moves.
+		can_click = false
+		$RoundTimer.stop()
+		shake_basket(player)
+		await move_to_basket(player)
+
+		end_round("Nice work!")
+	else:
+		already_clicked.append(player)
+		scores = max(scores - points_for_wrong, 0)
+		update_scores()
+
+		can_click = false
+		$RoundTimer.stop()
+		await move_to_basket(player)
+
+		next_delay = wrong_wait_time
+		end_round("Woops!")
+
+
+func move_to_basket(player):
+	var item = $Clothing/Item
+	var start_position = item.position
+	var start_scale = item.scale
+	var target = get_node("Baskets/" + player + "/CollisionShape2D").global_position
+
+	$Clothing/Hand.hide()
+
+	# Move, shrink and fade at the same time.
+	var tween = create_tween()
+	tween.set_parallel(true)
+	tween.tween_property(item, "global_position", target, 0.5)
+	tween.tween_property(item, "scale", start_scale * 0.4, 0.5)
+	tween.tween_property(item, "modulate:a", 0.0, 0.5)
+	await tween.finished
+
+	# Put everything back for the next piece.
+	$Clothing.hide()
+	$Clothing/Hand.show()
+	item.position = start_position
+	item.scale = start_scale
+	item.modulate.a = 1.0
+
 
 func time_is_up():
 	end_round("Too slow!")
@@ -104,21 +155,25 @@ func end_round(text):
 	can_click = false
 	$RoundTimer.stop()
 	$UI/Message.text = text
+	answer_time = max(answer_time - time_less_each_round, shortest_time)
 	round_number += 1
 	next_round()
 
 
+
 func update_scores():
-	for color in scores:
-		print("ADD SCORE")
-		get_node("UI/Scores/" + color).text = str(scores[color])
+	$UI/Scores/Scoreboard.text = str(scores)
 
 
 func end_game():
 	game_over = true
-	var best = scores.values().max()
-	var winners = ""
-	for color in scores:
-		if scores[color] == best:
-			winners += color + " "
-	$UI/Message.text = "Winner: " + winners + "\nClick a basket to play again"
+	$UI/Message.text = "You got " + str(scores) + " points!" + "\nClick a basket to play again"
+	
+func shake_basket(player):
+	var basket = get_node("Baskets/" + player)
+	var start = basket.position
+	var tween = create_tween()
+	for i in 4:
+		tween.tween_property(basket, "position", start + Vector2(shake_distance, 0), 0.05)
+		tween.tween_property(basket, "position", start - Vector2(shake_distance, 0), 0.05)
+	tween.tween_property(basket, "position", start, 0.05)
