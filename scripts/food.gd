@@ -18,8 +18,8 @@ func _on_pressed() -> void:
 	var current_select = selected_by_player.get(player_id, null)
 	print("Player " + str(player_id) + " selected " + self.name)
 	if current_select == self:
-		current_select = null
-		self_modulate = self_modulate.lightened(0.3)
+		selected_by_player.erase(player_id)
+		self_modulate = Color.WHITE
 		return
 		
 	#if selected:

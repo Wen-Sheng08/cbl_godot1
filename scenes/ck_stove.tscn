@@ -5,7 +5,14 @@
 
 [node name="ck_stove" unique_id=1326480911 instance=ExtResource("1_fp7op")]
 
-[node name="TextureButton" parent="Control" parent_id_path=PackedInt32Array(1542276958) index="0" unique_id=811779522]
+[node name="Control" parent="." index="0" unique_id=1542276958]
+scale = Vector2(0.98644006, 0.98644006)
+
+[node name="TextureButton" parent="Control" index="0" unique_id=811779522]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = -8.444445
+anchor_bottom = -4.75
 offset_left = -1.0
 offset_top = 1.0
 offset_right = 823.8889

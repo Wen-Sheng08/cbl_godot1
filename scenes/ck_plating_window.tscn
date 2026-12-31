@@ -3,19 +3,29 @@
 [ext_resource type="Script" uid="uid://cv2mkusa2lomj" path="res://scripts/ck_plating_window.gd" id="1_u2ltr"]
 [ext_resource type="PackedScene" uid="uid://cksp5ytiucted" path="res://scenes/plt_plate.tscn" id="2_28qqv"]
 [ext_resource type="PackedScene" uid="uid://dx02munk2xs0c" path="res://scenes/plt_patty.tscn" id="3_kxesm"]
+[ext_resource type="Texture2D" uid="uid://baaj20s4jknww" path="res://assets/counter_raw_cb.png" id="4_pnygd"]
 
 [node name="ck_plating_wndw" type="Node2D" unique_id=785689968]
 z_index = 5
+scale = Vector2(0.8170919, 0.8170919)
 script = ExtResource("1_u2ltr")
 
 [node name="Panel" type="Panel" parent="." unique_id=1364776734]
 z_index = -4
 offset_right = 474.0
 offset_bottom = 261.0
+metadata/_edit_use_anchors_ = true
 
 [node name="plt_plate" parent="Panel" unique_id=1647881280 instance=ExtResource("2_28qqv")]
 z_index = 1
 position = Vector2(34, 114)
+
+[node name="TextureRect" parent="Panel/plt_plate" index="0" unique_id=526328883]
+offset_left = -20.53762
+offset_top = -40.568848
+offset_right = 86.46238
+offset_bottom = 66.43115
+metadata/_edit_use_anchors_ = true
 
 [node name="plt_patty" parent="Panel" unique_id=55825245 instance=ExtResource("3_kxesm")]
 visible = false
@@ -27,29 +37,52 @@ offset_left = 10.0
 offset_top = 5.0
 offset_right = 162.0
 offset_bottom = 28.0
-text = "Create your burger!"
+text = "Plating!"
+metadata/_edit_use_anchors_ = true
 
 [node name="Close" type="Button" parent="Panel" unique_id=1720631760]
+z_index = 1
 layout_mode = 0
 offset_left = 424.0
 offset_top = 4.0
 offset_right = 459.0
 offset_bottom = 38.0
 text = "X"
+metadata/_edit_use_anchors_ = true
 
 [node name="ingredient_area" type="Control" parent="Panel" unique_id=73380958]
 anchors_preset = 0
-offset_left = 255.0
+offset_left = 251.0
 offset_right = 419.0
 offset_bottom = 261.0
+metadata/_edit_use_anchors_ = true
 
 [node name="create" type="Button" parent="Panel" unique_id=1022349916]
-layout_mode = 0
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.2552433
+anchor_top = -0.076530255
+anchor_right = -0.20672008
+anchor_bottom = -0.015572092
 offset_left = 132.0
 offset_top = 206.0
 offset_right = 224.0
 offset_bottom = 257.0
-text = "Finish burger!"
+text = "Finish burger"
+metadata/_edit_use_anchors_ = true
+
+[node name="TextureRect" type="TextureRect" parent="Panel" unique_id=504933420]
+layout_mode = 0
+offset_left = 475.9693
+offset_top = -6.175781
+offset_right = 659.6444
+offset_bottom = 140.22055
+rotation = 1.5721221
+scale = Vector2(1.4774575, 1.4225478)
+mouse_filter = 2
+texture = ExtResource("4_pnygd")
+expand_mode = 1
+metadata/_edit_use_anchors_ = true
 
 [connection signal="pressed" from="Panel/Close" to="." method="_on_close_pressed"]
 [connection signal="pressed" from="Panel/create" to="." method="_on_create_pressed"]

@@ -77,7 +77,7 @@ rotation = 0.76251405
 shape = SubResource("RectangleShape2D_ynijo")
 
 [node name="Yellow" type="Area2D" parent="Baskets" unique_id=2122378313]
-position = Vector2(1167, 586)
+position = Vector2(1141.9999, 626)
 rotation = -3.116514
 
 [node name="Basket" type="Sprite2D" parent="Baskets/Yellow" unique_id=1544152520]

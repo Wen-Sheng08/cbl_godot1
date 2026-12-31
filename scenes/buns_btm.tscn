@@ -8,10 +8,10 @@
 food_type = "buns_btm"
 
 [node name="TextureButton" parent="." index="0" unique_id=329364025]
-offset_left = -37.0
-offset_top = -37.0
-offset_right = 171.45071
-offset_bottom = 178.03339
+offset_left = -28.0
+offset_top = -27.0
+offset_right = 129.341
+offset_bottom = 130.0
 texture_normal = ExtResource("2_l2mnv")
 ignore_texture_size = true
 stretch_mode = 5

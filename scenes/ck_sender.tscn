@@ -1,15 +1,18 @@
 [gd_scene format=3 uid="uid://cactquurrlgud"]
 
+[ext_resource type="Script" uid="uid://dmxfa2ee5vhx4" path="res://scripts/ck_sender.gd" id="1_8m6vn"]
 [ext_resource type="Texture2D" uid="uid://ca4v2h488cn5n" path="res://assets/sender_doublebase.png" id="1_xqp2i"]
 [ext_resource type="Texture2D" uid="uid://d2w742eyibq7y" path="res://assets/flag1.png" id="2_37kg6"]
 [ext_resource type="Texture2D" uid="uid://cesw3807610h6" path="res://assets/stick1.png" id="3_8m6vn"]
 [ext_resource type="Texture2D" uid="uid://duax7t5noo274" path="res://assets/flag_paper_white.png" id="4_hoxlh"]
 
 [node name="ck_sender" type="Node2D" unique_id=169541536]
+script = ExtResource("1_8m6vn")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=673856888]
 offset_right = 184.0
 offset_bottom = 184.0
+mouse_filter = 2
 texture = ExtResource("1_xqp2i")
 expand_mode = 1
 stretch_mode = 5
@@ -19,6 +22,7 @@ offset_left = 72.0
 offset_top = 114.0
 offset_right = 82.0
 offset_bottom = 124.0
+mouse_filter = 2
 texture = ExtResource("2_37kg6")
 expand_mode = 1
 stretch_mode = 5
@@ -28,6 +32,7 @@ offset_left = 95.0
 offset_top = 115.0
 offset_right = 105.0
 offset_bottom = 125.0
+mouse_filter = 2
 texture = ExtResource("2_37kg6")
 expand_mode = 1
 stretch_mode = 5
@@ -38,6 +43,7 @@ offset_top = 76.028496
 offset_right = 90.99996
 offset_bottom = 86.028496
 rotation = -3.138739
+mouse_filter = 2
 texture = ExtResource("2_37kg6")
 expand_mode = 1
 stretch_mode = 5
@@ -48,6 +54,7 @@ offset_top = 77.028496
 offset_right = 113.99996
 offset_bottom = 87.028496
 rotation = -3.138739
+mouse_filter = 2
 texture = ExtResource("2_37kg6")
 expand_mode = 1
 stretch_mode = 5
