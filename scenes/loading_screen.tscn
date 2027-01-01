@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://c3rqx3xevhbr5"]
+
+[ext_resource type="Texture2D" uid="uid://baetj5cqu8k7s" path="res://assets/cooking_loadingscreen.png" id="1_ep5rh"]
+[ext_resource type="Script" uid="uid://85mqporxmibv" path="res://scripts/loading_screen.gd" id="1_hprjd"]
+
+[node name="loading_screen" type="Node2D" unique_id=644124578]
+script = ExtResource("1_hprjd")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=131300923]
+offset_right = 1157.3334
+offset_bottom = 651.0
+texture = ExtResource("1_ep5rh")
+expand_mode = 1
+stretch_mode = 5

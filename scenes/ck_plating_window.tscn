@@ -84,6 +84,14 @@ texture = ExtResource("4_pnygd")
 expand_mode = 1
 metadata/_edit_use_anchors_ = true
 
+[node name="message" type="Label" parent="Panel" unique_id=800761536]
+layout_mode = 0
+offset_left = 107.69903
+offset_top = 4.89541
+offset_right = 238.65128
+offset_bottom = 181.13019
+theme_override_colors/font_color = Color(0.9950622, 0.48702687, 0, 1)
+
 [connection signal="pressed" from="Panel/Close" to="." method="_on_close_pressed"]
 [connection signal="pressed" from="Panel/create" to="." method="_on_create_pressed"]
 

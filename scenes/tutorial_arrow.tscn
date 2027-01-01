@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://dv5wi2uwyttcw"]
+
+[ext_resource type="Script" uid="uid://c6oa1wp3al0jl" path="res://scripts/tutorial_arrow.gd" id="1_46spl"]
+[ext_resource type="Texture2D" uid="uid://bvr57bfhesqg1" path="res://assets/arrow.png" id="1_fesik"]
+
+[node name="Tutorial_arrow" type="Node2D" unique_id=406628413]
+script = ExtResource("1_46spl")
+interval = 0.6
+
+[node name="TextureButton" type="TextureButton" parent="." unique_id=1874414676]
+offset_left = -45.0
+offset_top = 78.0
+offset_right = 99.142456
+offset_bottom = 157.60107
+rotation = -1.5193157
+texture_normal = ExtResource("1_fesik")
+ignore_texture_size = true
+stretch_mode = 5
+
+[connection signal="pressed" from="TextureButton" to="." method="_on_texture_button_pressed"]

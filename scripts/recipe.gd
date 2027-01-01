@@ -6,7 +6,6 @@ var extended := false
 @export var extend_pos := Vector2()
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	modulate.a = 0.6
 	global_position = retract_pos
 	extended = false
 
@@ -20,7 +19,6 @@ func _move_recipe():
 		extended = false
 		
 	elif extended == false:
-		modulate.a = 1
 		var tween = create_tween()
 		tween.tween_property(self ,"global_position", extend_pos, 0.3)
 		

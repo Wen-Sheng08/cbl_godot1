@@ -2,6 +2,13 @@
 
 [ext_resource type="PackedScene" uid="uid://bfqf654oakkl4" path="res://scenes/ck_entity.tscn" id="1_fp7op"]
 [ext_resource type="Texture2D" uid="uid://rs6u8eopxb1a" path="res://assets/cutting_counter_mock1.png" id="2_fp7op"]
+[ext_resource type="Shader" uid="uid://dcgjixjn2yfap" path="res://shaders/drop_shadow.gdshader" id="2_hfiwl"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cdyft"]
+shader = ExtResource("2_hfiwl")
+shader_parameter/offset = Vector2(13.38, 15.14)
+shader_parameter/shadow_color = Color(0, 0, 0, 0.54901963)
+shader_parameter/blur_radius = 2.0
 
 [node name="ck_stove" unique_id=1326480911 instance=ExtResource("1_fp7op")]
 
@@ -9,8 +16,11 @@
 scale = Vector2(0.98644006, 0.98644006)
 
 [node name="TextureButton" parent="Control" index="0" unique_id=811779522]
+material = SubResource("ShaderMaterial_cdyft")
 layout_mode = 1
 anchors_preset = -1
+anchor_left = -8.444445
+anchor_top = -4.75
 anchor_right = -8.444445
 anchor_bottom = -4.75
 offset_left = -1.0

@@ -19,7 +19,6 @@ func _on_pressed() -> void:
 	print("Player " + str(player_id) + " selected " + self.name)
 	if current_select == self:
 		selected_by_player.erase(player_id)
-		self_modulate = Color.WHITE
 		return
 		
 	#if selected:

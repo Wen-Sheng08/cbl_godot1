@@ -3,13 +3,21 @@
 [ext_resource type="Script" uid="uid://dmxfa2ee5vhx4" path="res://scripts/ck_sender.gd" id="1_8m6vn"]
 [ext_resource type="Texture2D" uid="uid://ca4v2h488cn5n" path="res://assets/sender_doublebase.png" id="1_xqp2i"]
 [ext_resource type="Texture2D" uid="uid://d2w742eyibq7y" path="res://assets/flag1.png" id="2_37kg6"]
+[ext_resource type="Shader" uid="uid://dcgjixjn2yfap" path="res://shaders/drop_shadow.gdshader" id="2_hoxlh"]
 [ext_resource type="Texture2D" uid="uid://cesw3807610h6" path="res://assets/stick1.png" id="3_8m6vn"]
 [ext_resource type="Texture2D" uid="uid://duax7t5noo274" path="res://assets/flag_paper_white.png" id="4_hoxlh"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_b4i7n"]
+shader = ExtResource("2_hoxlh")
+shader_parameter/offset = Vector2(25.23, 20.11)
+shader_parameter/shadow_color = Color(0, 0, 0, 0.55)
+shader_parameter/blur_radius = 4.6530002210175
 
 [node name="ck_sender" type="Node2D" unique_id=169541536]
 script = ExtResource("1_8m6vn")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=673856888]
+material = SubResource("ShaderMaterial_b4i7n")
 offset_right = 184.0
 offset_bottom = 184.0
 mouse_filter = 2

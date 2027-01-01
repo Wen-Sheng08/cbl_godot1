@@ -4,6 +4,7 @@ extends Node2D
 # Team 1 uses the defaults (1 and 2). On the right-hand sender, set 3 and 4.
 @export var bottom_player_id: int = 1
 @export var top_player_id: int = 2
+@export var variant:String
 
 const SERVE := 0   # target meaning "serve the burger"
 
@@ -135,8 +136,7 @@ func _pass_to(food: Food, sender_id: int, target_id: int) -> void:
 
 
 func _serve(food: Food, sender_id: int) -> void:
-	if food.food_type != "burger":
-		print("Only a finished burger can be served")
+	if food.food_type != "burger" or variant == "tutorial":
 		return
 
 	_finished = true

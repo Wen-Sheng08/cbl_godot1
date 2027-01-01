@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://b5ywcjug4l0x8"]
+
+[ext_resource type="PackedScene" uid="uid://c3rqx3xevhbr5" path="res://scenes/loading_screen.tscn" id="1_lsc54"]
+[ext_resource type="PackedScene" uid="uid://dw46d37a0k5kn" path="res://scenes/mg_cooking.tscn" id="2_43eht"]
+
+[node name="loading_screen" unique_id=644124578 instance=ExtResource("1_lsc54")]
+game = ExtResource("2_43eht")

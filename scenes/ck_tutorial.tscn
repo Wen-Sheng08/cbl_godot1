@@ -1,0 +1,213 @@
+[gd_scene format=3 uid="uid://byonxi2ssallh"]
+
+[ext_resource type="Script" uid="uid://brk5beo6nedao" path="res://scripts/ck_tutorial.gd" id="1_n0q85"]
+[ext_resource type="Texture2D" uid="uid://l0la0dtnraav" path="res://assets/cardboard-wallpaper-template.jpg" id="1_otgie"]
+[ext_resource type="Texture2D" uid="uid://d0cx33jomxm20" path="res://assets/cooking_comic.png" id="2_w4gsw"]
+[ext_resource type="Texture2D" uid="uid://cfichi4kd2c3b" path="res://assets/black_bar_png.png" id="4_yxb7o"]
+[ext_resource type="PackedScene" uid="uid://cactquurrlgud" path="res://scenes/ck_sender.tscn" id="6_jf8v0"]
+[ext_resource type="PackedScene" uid="uid://b0sjyrhw6gwun" path="res://scenes/ck_counter_raw.tscn" id="7_j7ufc"]
+[ext_resource type="PackedScene" uid="uid://ccb3vorc4u287" path="res://scenes/ck_cab.tscn" id="7_k2fks"]
+[ext_resource type="PackedScene" uid="uid://bwkbofhekg7lk" path="res://scenes/ck_plate.tscn" id="8_qcajr"]
+[ext_resource type="PackedScene" uid="uid://xw5y6mdss43a" path="res://scenes/buns_top.tscn" id="9_gjjf7"]
+[ext_resource type="PackedScene" uid="uid://dhspaspa53q7r" path="res://scenes/buns_btm.tscn" id="10_hmd3y"]
+[ext_resource type="PackedScene" uid="uid://bp344yy4hrwjd" path="res://scenes/patty.tscn" id="11_w0f1y"]
+[ext_resource type="Texture2D" uid="uid://bc5u2k3kw7e7a" path="res://assets/tut_msg_buildburger.png" id="12_gjjf7"]
+[ext_resource type="Script" uid="uid://bf7rvdpstueyc" path="res://scripts/ck_ghosts.gd" id="12_qcajr"]
+
+[node name="ck_tutorial" type="Node2D" unique_id=2096868900 node_paths=PackedStringArray("comic", "tutorial_game", "arrow_pos", "msg_pos")]
+script = ExtResource("1_n0q85")
+comic = NodePath("Comic")
+tutorial_game = NodePath("Tut")
+retract_pos = Vector2(-741, 0)
+arrow_pos = NodePath("arrow_pos")
+msg_pos = NodePath("msg_pos")
+
+[node name="Table" type="TextureRect" parent="." unique_id=1484485855]
+offset_left = -10.0
+offset_top = -89.0
+offset_right = 1223.0
+offset_bottom = 733.0
+texture = ExtResource("1_otgie")
+expand_mode = 1
+stretch_mode = 5
+metadata/_edit_lock_ = true
+
+[node name="Tut" type="Node2D" parent="." unique_id=1336493165]
+visible = false
+
+[node name="Borders" type="Node2D" parent="Tut" unique_id=1707770532]
+
+[node name="TextureRect" type="TextureRect" parent="Tut/Borders" unique_id=209519787]
+self_modulate = Color(1, 1, 1, 0.6745098)
+offset_left = -184.0
+offset_top = 328.0
+offset_right = 1440.0
+offset_bottom = 337.0
+texture = ExtResource("4_yxb7o")
+expand_mode = 1
+
+[node name="TextureRect2" type="TextureRect" parent="Tut/Borders" unique_id=2132956600]
+self_modulate = Color(1, 1, 1, 0.9411765)
+offset_left = 617.0
+offset_top = -214.0
+offset_right = 1794.8894
+offset_bottom = -201.36725
+rotation = 1.5706917
+texture = ExtResource("4_yxb7o")
+expand_mode = 1
+
+[node name="ck_sender" parent="Tut" unique_id=169541536 instance=ExtResource("6_jf8v0")]
+position = Vector2(272, 127)
+scale = Vector2(2.2304347, 2.2304347)
+variant = "tutorial"
+
+[node name="TextureRect2" parent="Tut/ck_sender/flag" parent_id_path=PackedInt32Array(169541536, 1175282806) index="1" unique_id=1170541477]
+self_modulate = Color(0.94244456, 0.2502039, 0.19912252, 1)
+
+[node name="TextureRect2" parent="Tut/ck_sender/flag2" parent_id_path=PackedInt32Array(169541536, 997735640) index="1" unique_id=508339480]
+self_modulate = Color(0.40530288, 0.8063521, 0.06481728, 1)
+
+[node name="TextureRect2" parent="Tut/ck_sender/flag3" parent_id_path=PackedInt32Array(169541536, 932380412) index="1" unique_id=1296117204]
+self_modulate = Color(7.70092e-07, 0.7192929, 0.8600408, 1)
+
+[node name="ck_sender2" parent="Tut" unique_id=238078813 instance=ExtResource("6_jf8v0")]
+position = Vector2(949, 126)
+rotation = 3.1415927
+scale = Vector2(2.23, -2.23)
+bottom_player_id = 3
+top_player_id = 4
+variant = "tutorial"
+
+[node name="TextureRect2" parent="Tut/ck_sender2/flag" parent_id_path=PackedInt32Array(238078813, 1175282806) index="1" unique_id=1170541477]
+self_modulate = Color(0.9999997, 0.29553542, 0.58554834, 1)
+
+[node name="TextureRect2" parent="Tut/ck_sender2/flag2" parent_id_path=PackedInt32Array(238078813, 997735640) index="1" unique_id=508339480]
+self_modulate = Color(0.9634431, 0.711001, 7.70092e-07, 1)
+
+[node name="TextureRect2" parent="Tut/ck_sender2/flag3" parent_id_path=PackedInt32Array(238078813, 932380412) index="1" unique_id=1296117204]
+self_modulate = Color(0.49913657, 0.72798973, 0, 1)
+
+[node name="ck_cab" parent="Tut" unique_id=1702957188 instance=ExtResource("7_k2fks")]
+position = Vector2(78, 577)
+scale = Vector2(0.5995221, 0.5995221)
+
+[node name="ck_cab2" parent="Tut" unique_id=136764882 instance=ExtResource("7_k2fks")]
+position = Vector2(1080.0001, 568)
+rotation = -1.5725085
+scale = Vector2(0.5995221, 0.5995221)
+
+[node name="DropPoints" type="Node" parent="Tut" unique_id=349179244]
+
+[node name="receive_p1" type="Marker2D" parent="Tut/DropPoints" unique_id=610623570]
+position = Vector2(469, 456)
+rotation = 3.1415925
+gizmo_extents = 45.1
+
+[node name="receive_p2" type="Marker2D" parent="Tut/DropPoints" unique_id=842681182]
+position = Vector2(470, 221)
+rotation = 3.1415925
+gizmo_extents = 45.1
+
+[node name="receive_p3" type="Marker2D" parent="Tut/DropPoints" unique_id=998118275]
+position = Vector2(752, 215)
+rotation = 3.1415925
+gizmo_extents = 45.1
+
+[node name="receive_p4" type="Marker2D" parent="Tut/DropPoints" unique_id=1636779635]
+position = Vector2(752, 460)
+rotation = 3.1415925
+gizmo_extents = 45.1
+
+[node name="ck_counter_raw" parent="Tut" unique_id=1326480911 instance=ExtResource("7_j7ufc")]
+position = Vector2(246, 43)
+
+[node name="TextureButton" parent="Tut/ck_counter_raw/Control" parent_id_path=PackedInt32Array(1326480911, 1542276958) index="0" unique_id=811779522 node_paths=PackedStringArray("marker")]
+player_id = 2
+marker = NodePath("../../Marker2D")
+
+[node name="ck_plate" parent="Tut" unique_id=374232194 node_paths=PackedStringArray("counter") instance=ExtResource("8_qcajr")]
+position = Vector2(319, 15)
+player_id = 2
+counter = NodePath("../ck_counter_raw/Control/TextureButton")
+
+[node name="ck_counter_raw2" parent="Tut" unique_id=671574997 instance=ExtResource("7_j7ufc")]
+position = Vector2(993, 43)
+
+[node name="TextureButton" parent="Tut/ck_counter_raw2/Control" parent_id_path=PackedInt32Array(671574997, 1542276958) index="0" unique_id=811779522 node_paths=PackedStringArray("marker")]
+player_id = 4
+marker = NodePath("../../Marker2D")
+
+[node name="ck_plate2" parent="Tut" unique_id=2064706407 node_paths=PackedStringArray("counter") instance=ExtResource("8_qcajr")]
+position = Vector2(1066, 15)
+player_id = 4
+counter = NodePath("../ck_counter_raw2/Control/TextureButton")
+
+[node name="Foods" type="Node2D" parent="Tut" unique_id=437012082]
+
+[node name="buns_top" parent="Tut/Foods" unique_id=1227474943 instance=ExtResource("9_gjjf7")]
+position = Vector2(47, 541)
+player_id = 1
+
+[node name="buns_btm" parent="Tut/Foods" unique_id=25222483 instance=ExtResource("10_hmd3y")]
+position = Vector2(103, 575)
+player_id = 1
+
+[node name="Patty" parent="Tut/Foods" unique_id=1765324154 instance=ExtResource("11_w0f1y")]
+position = Vector2(101, 528)
+player_id = 1
+
+[node name="TextureButton" parent="Tut/Foods/Patty" index="0" unique_id=329364025]
+cooked_level = 100.0
+
+[node name="buns_top2" parent="Tut/Foods" unique_id=1486278111 instance=ExtResource("9_gjjf7")]
+position = Vector2(1042, 611)
+player_id = 4
+
+[node name="buns_btm2" parent="Tut/Foods" unique_id=797780837 instance=ExtResource("10_hmd3y")]
+position = Vector2(1078, 573)
+player_id = 4
+
+[node name="Patty2" parent="Tut/Foods" unique_id=71933569 instance=ExtResource("11_w0f1y")]
+position = Vector2(1043, 529)
+player_id = 4
+
+[node name="TextureButton" parent="Tut/Foods/Patty2" index="0" unique_id=329364025]
+cooked_level = 100.0
+
+[node name="Ghosts" type="Node2D" parent="Tut" unique_id=1665260708]
+script = ExtResource("12_qcajr")
+
+[node name="TextureRect" type="TextureRect" parent="Tut" unique_id=568047635]
+visible = false
+offset_left = 88.99999
+offset_top = 60.999996
+offset_right = 1113.0
+offset_bottom = 1085.0
+scale = Vector2(0.3374655, 0.29201806)
+texture = ExtResource("12_gjjf7")
+
+[node name="Comic" type="Node2D" parent="." unique_id=1505504152]
+position = Vector2(-1, 0)
+
+[node name="Comic" type="TextureRect" parent="Comic" unique_id=1091883541]
+offset_left = -2.0
+offset_right = 1148.1053
+offset_bottom = 648.0
+texture = ExtResource("2_w4gsw")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="arrow_pos" type="Marker2D" parent="." unique_id=1618519330]
+position = Vector2(836, 325)
+gizmo_extents = 32.0
+
+[node name="msg_pos" type="Marker2D" parent="." unique_id=1801035157]
+position = Vector2(89, 321)
+gizmo_extents = 32.0
+
+[editable path="Tut/ck_sender"]
+[editable path="Tut/ck_sender2"]
+[editable path="Tut/ck_counter_raw"]
+[editable path="Tut/ck_counter_raw2"]
+[editable path="Tut/Foods/Patty"]
+[editable path="Tut/Foods/Patty2"]

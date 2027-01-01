@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://xpmdjsfjnldb"]
+
+[ext_resource type="Texture2D" uid="uid://cf6jpidfcoy1e" path="res://assets/ck_tutorial1.png" id="1_2bio2"]
+[ext_resource type="Script" uid="uid://cdefxq8k0q5an" path="res://scripts/msg_cktut_1.gd" id="1_l0qd1"]
+
+[node name="msg" type="Node2D" unique_id=460348988]
+script = ExtResource("1_l0qd1")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1226121616]
+offset_left = -88.0
+offset_top = 83.0
+offset_right = 94.58627
+offset_bottom = 265.58627
+rotation = -1.5709047
+texture = ExtResource("1_2bio2")
+expand_mode = 1
+stretch_mode = 5
